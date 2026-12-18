@@ -1,6 +1,6 @@
 {
   "doc": "marks — what a range of a node's text is (S-17): emphasis, a run of code, the place of a link. A mark states a meaning, not a look; where ARIA has a role of the same meaning it is named. Append-only: the order is the enumerator's value.",
-  "spec": "0.4",
+  "spec": "0.5",
   "mark": [
     { "name": "emphasis", "aria": "emphasis", "doc": "Stressed text." },
     { "name": "strong", "aria": "strong", "doc": "Text of strong importance." },

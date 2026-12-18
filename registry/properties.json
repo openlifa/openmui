@@ -1,6 +1,6 @@
 {
   "doc": "properties — what a node of a document is beyond its text (S-16): a heading's level and anchor, a link's address, a code block's language. Each has a type (`bool`, `i64`, `string`, or `enum` with its `values`) and the roles it is stated on (none listed: any role). Append-only.",
-  "spec": "0.4",
+  "spec": "0.5",
   "property": [
     {
       "name": "level",

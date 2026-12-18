@@ -107,6 +107,34 @@
         "wrap"
       ]
     },
+    "runtime_values": {
+      "description": "The runtime properties that take a closed set of words. A word outside the set is a problem; an expression or a binding is accepted.",
+      "properties": {
+        "align_content": {"anyOf": [{"enum": ["auto", "start", "end", "center", "stretch", "baseline", "flex_start"]}, {"$ref": "#/$defs/oneway"}]},
+        "align_items": {"anyOf": [{"enum": ["auto", "start", "end", "center", "stretch", "baseline", "flex_start"]}, {"$ref": "#/$defs/oneway"}]},
+        "align_self": {"anyOf": [{"enum": ["auto", "start", "end", "center", "stretch", "baseline", "flex_start"]}, {"$ref": "#/$defs/oneway"}]},
+        "direction": {"anyOf": [{"enum": ["row", "column", "row_reverse", "column_reverse"]}, {"$ref": "#/$defs/oneway"}]},
+        "display": {"anyOf": [{"enum": ["flex", "grid", "stack", "none"]}, {"$ref": "#/$defs/oneway"}]},
+        "grid_flow": {"anyOf": [{"enum": ["row", "column"]}, {"$ref": "#/$defs/oneway"}]},
+        "justify": {"anyOf": [{"enum": ["start", "end", "center", "space_between", "space_around", "space_evenly"]}, {"$ref": "#/$defs/oneway"}]},
+        "justify_self": {"anyOf": [{"enum": ["auto", "start", "end", "center", "stretch", "baseline", "flex_start"]}, {"$ref": "#/$defs/oneway"}]},
+        "overflow": {"anyOf": [{"enum": ["visible", "clip", "scroll"]}, {"$ref": "#/$defs/oneway"}]},
+        "pointer_events": {"anyOf": [{"enum": ["auto", "none", "children"]}, {"$ref": "#/$defs/oneway"}]},
+        "position": {"anyOf": [{"enum": ["relative", "absolute"]}, {"$ref": "#/$defs/oneway"}]}
+      }
+    },
+    "runtime_align": {
+      "description": "`align`, a runtime property of the nodes that do not give it a meaning of their own (text's `align` is its own).",
+      "properties": {
+        "align": {"anyOf": [{"enum": ["auto", "start", "end", "center", "stretch", "baseline", "flex_start"]}, {"$ref": "#/$defs/oneway"}]}
+      }
+    },
+    "runtime_wrap": {
+      "description": "`wrap`, a runtime property of the nodes that do not give it a meaning of their own (text's and carousel's `wrap` are their own): the flex lines' wrapping, or a boolean.",
+      "properties": {
+        "wrap": {"anyOf": [{"enum": ["no_wrap", "wrap", "wrap_reverse"]}, {"type": "boolean"}, {"$ref": "#/$defs/oneway"}]}
+      }
+    },
     "runtime_event": {
       "enum": [
         "activate",
@@ -290,7 +318,8 @@
           "propertyNames": {
             "anyOf": [{"enum": ["disabled", "expanded", "title"]}, {"$ref": "#/$defs/runtime_property_name"}]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -338,7 +367,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -390,7 +420,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -446,7 +477,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -498,7 +530,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -553,7 +586,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -579,7 +613,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -619,7 +654,8 @@
           "propertyNames": {
             "anyOf": [{"enum": ["items", "label", "separator"]}, {"$ref": "#/$defs/runtime_property_name"}]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -671,7 +707,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -723,7 +760,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -764,7 +802,8 @@
           "propertyNames": {
             "anyOf": [{"enum": ["index", "label", "wrap"]}, {"$ref": "#/$defs/runtime_property_name"}]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}]
         },
         "on": {
           "type": "object",
@@ -820,7 +859,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -868,7 +908,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -920,7 +961,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -977,7 +1019,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1025,7 +1068,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1051,7 +1095,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1110,7 +1155,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1162,7 +1208,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1197,7 +1244,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["label", "open"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1263,7 +1311,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1323,7 +1372,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1371,7 +1421,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1412,7 +1463,8 @@
           "propertyNames": {
             "anyOf": [{"enum": ["modal", "open", "title"]}, {"$ref": "#/$defs/runtime_property_name"}]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1464,7 +1516,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1512,7 +1565,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1560,7 +1614,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1586,7 +1641,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1633,7 +1689,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1675,7 +1732,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["alt", "fit", "source"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1706,7 +1764,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["keys"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1758,7 +1817,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1806,7 +1866,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1831,7 +1892,8 @@
         "props": {
           "type": "object",
           "properties": {},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1886,7 +1948,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1922,7 +1985,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["open"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -1970,7 +2034,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2031,7 +2096,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2083,7 +2149,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2131,7 +2198,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2157,7 +2225,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {"type": "object", "additionalProperties": {"$ref": "#/$defs/operations"}},
         "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
@@ -2212,7 +2281,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2260,7 +2330,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2295,7 +2366,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["label", "value"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2343,7 +2415,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2397,7 +2470,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2453,7 +2527,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2479,7 +2554,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2526,7 +2602,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2574,7 +2651,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2626,7 +2704,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2678,7 +2757,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2703,7 +2783,8 @@
         "props": {
           "type": "object",
           "properties": {},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {"type": "object", "additionalProperties": {"$ref": "#/$defs/operations"}},
         "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
@@ -2723,7 +2804,8 @@
         "props": {
           "type": "object",
           "properties": {},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {"type": "object", "additionalProperties": {"$ref": "#/$defs/operations"}},
         "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
@@ -2753,7 +2835,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["label", "vertical"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2805,7 +2888,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2846,7 +2930,8 @@
           "propertyNames": {
             "anyOf": [{"enum": ["label", "lines", "shape"]}, {"$ref": "#/$defs/runtime_property_name"}]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2896,7 +2981,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2922,7 +3008,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -2956,7 +3043,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["label", "size"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3004,7 +3092,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3030,7 +3119,8 @@
           "type": "object",
           "properties": {},
           "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3081,7 +3171,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3116,7 +3207,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["disabled", "text"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3151,7 +3243,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["selected", "variant"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3207,7 +3300,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3276,7 +3370,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}]
         },
         "on": {
           "type": "object",
@@ -3353,7 +3448,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3405,7 +3501,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3485,7 +3582,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3544,7 +3642,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3585,7 +3684,8 @@
           "propertyNames": {
             "anyOf": [{"enum": ["checked", "disabled", "label"]}, {"$ref": "#/$defs/runtime_property_name"}]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3637,7 +3737,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3672,7 +3773,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["label", "vertical"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3707,7 +3809,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["delay", "text"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3755,7 +3858,8 @@
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",
@@ -3790,7 +3894,8 @@
             }
           },
           "propertyNames": {"anyOf": [{"enum": ["label", "url"]}, {"$ref": "#/$defs/runtime_property_name"}]},
-          "additionalProperties": {"$ref": "#/$defs/runtime_property"}
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [{"$ref": "#/$defs/runtime_values"}, {"$ref": "#/$defs/runtime_align"}, {"$ref": "#/$defs/runtime_wrap"}]
         },
         "on": {
           "type": "object",

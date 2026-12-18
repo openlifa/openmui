@@ -10,7 +10,7 @@ import :types;
 
 export namespace omui::spec {
 
-inline constexpr std::string_view version = "0.4";
+inline constexpr std::string_view version = "0.5";
 inline constexpr int version_major = 0;
 inline constexpr int version_minor = 4;
 
