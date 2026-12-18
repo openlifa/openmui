@@ -64,7 +64,9 @@ public:
     Envelope& notice(std::string_view message);
     Envelope& error(std::string_view code, std::string_view message, Value extra = {});
     Envelope& data(Value data);
-    Envelope& result(int exit_code);
+    // The final record: `exitCode`, and the members of `extra` beside it (openas §6.6: `next`,
+    // the requests that usually follow). `extra` cannot change `exitCode`.
+    Envelope& result(int exit_code, Value extra = {});
 
     [[nodiscard]] std::span<const Record> records() const noexcept { return records_; }
     [[nodiscard]] std::optional<int> exit_code() const noexcept;

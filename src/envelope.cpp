@@ -67,9 +67,12 @@ Envelope& Envelope::data(Value data) {
     return *this;
 }
 
-Envelope& Envelope::result(int exit_code) {
+Envelope& Envelope::result(int exit_code, Value extra) {
     Value b;
     b.set("exitCode", exit_code);
+    if (const Value::Map* m = extra.map())
+        for (const auto& [k, v] : *m)
+            if (k != "exitCode") b.set(k, v);
     records_.push_back({RecordKind::result, std::move(b)});
     return *this;
 }

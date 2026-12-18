@@ -1,4 +1,4 @@
-# The openmui specification, version 0.4
+# The openmui specification, version 0.5
 
 Status: draft. This document is normative. Version 0.2 added the view
 document, the expression language, the Script Binding Profile and the
@@ -11,7 +11,10 @@ runs (S-12, S-13); version 0.4 adds a person's direct operation and taking over
 presences (§10, M-7 to M-10), TypeScript as the one script language with its
 declarations normative (stubs/), the view schema over the Core components,
 the names of declared data files and of their snapshots' format (`$format`), and
-a document's node: its typed properties and the marks over its text (S-16, S-17). The tables it refers to are in
+a document's node: its typed properties and the marks over its text (S-16, S-17);
+version 0.5 states the closed sets of a node's layout and input properties
+(V-5), which narrows what a document may write, and lets the final `result` carry
+fields beside `exitCode` (§9). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -30,7 +33,7 @@ What is settled and what still moves, in this draft:
   the minor version and is named in this paragraph's list of versions.
 - **Moving**: the motion registry and its recipes (§10), the component
   contracts and the view schema (§11), and the extensions (§16). Additions are
-  expected in 0.4's patch versions; what they hold today may still be renamed
+  expected in 0.5's patch versions; what they hold today may still be renamed
   or reshaped, in a minor version.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. Each
@@ -269,6 +272,28 @@ and typed arguments.
   late.
 - **V-4** An event handler in a view document performs only three operations:
   set a signal, invoke a verb, emit an event.
+- **V-5** The properties of a node that choose a mode take one word of a closed
+  set, written in snake_case as listed here (in a view document, and in the
+  script binding API, stubs/openmui.d.ts, where each is a union of these words);
+  a value that is an expression or a binding is checked when it is evaluated. An
+  implementation MUST NOT read a word outside the set as one inside it; it
+  refuses the document or reports the word, and does not guess. The sets are:
+
+  | Property | Words |
+  |---|---|
+  | `direction` | `row`, `column`, `row_reverse`, `column_reverse` |
+  | `wrap` | `no_wrap`, `wrap`, `wrap_reverse`, or a boolean |
+  | `justify` | `start`, `end`, `center`, `space_between`, `space_around`, `space_evenly` |
+  | `align`, `align_items`, `align_content`, `align_self`, `justify_self` | `auto`, `start`, `end`, `center`, `stretch`, `baseline`, `flex_start` |
+  | `display` | `flex`, `grid`, `stack`, `none` |
+  | `overflow` | `visible`, `clip`, `scroll` |
+  | `position` | `relative`, `absolute` |
+  | `grid_flow` | `row`, `column` |
+  | `pointer_events` | `auto`, `none`, `children` |
+
+  A component that gives `align` or `wrap` a meaning of its own (a text's
+  `align`, a text's and a carousel's `wrap`) states its own set in its contract;
+  the table is for the nodes that have not.
 
 ## 5. Contract ③: state and verbs
 
@@ -399,7 +424,9 @@ and listed). `act`, `invoke`, `undo`, `redo` and `transaction` take
 Calls answer with envelopes: newline-delimited JSON records of kinds `phase`,
 `progress`, `log`, `notice`, `error`, `data` and a final `result` with
 `exitCode` (0 success, 1 failure, 2 needs an answer, 3 not ready), with the
-fields and error codes of openas §6. An actor is written in openas's text form
+fields and error codes of openas §6. The `result` MAY carry more fields beside
+`exitCode`, as an `error` does: `next`, the requests that usually follow (openas
+§6.6); a reader that does not know a field skips it (G-2). An actor is written in openas's text form
 (openas §2.4): `agent:reader;via=person:alice,agent:planner`.
 
 ## 10. Animation
@@ -490,7 +517,7 @@ the bus: `none`, `read`, `reversible`, `irreversible` or `external` (the
 default). A build MAY leave the bus interface out altogether; it then answers
 nothing, to anyone.
 
-## 15. Not addressed by 0.4
+## 15. Not addressed by 0.5
 
 How grants are stored and carried, their expiry, and budgets (openas §8); mapping to native controls
 of other frameworks beyond the Core profile; world-space UI, gamepad

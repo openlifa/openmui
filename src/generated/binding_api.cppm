@@ -132,15 +132,17 @@ export type Animate = { [property: string]: string | { [field: string]: Json } }
 export type Row = Expr & { readonly [field: string]: Row };
 
 /** What every node takes besides its own properties (spec S-8, the view schema's runtime properties).
- *  A length is in logical pixels or a theme's token (`gap: "m"`, `radius: "small"`, `padding: "xl"`). */
+ *  A length is in logical pixels or a theme's token (`gap: "m"`, `radius: "small"`, `padding: "xl"`).
+ *  The layout and input properties that name a mode take a closed set of words, snake_case as written
+ *  here and in view documents: a word outside the set is refused or reported, and does not type-check. */
 export interface NodeProps {
     /** An explicit id: give one to anything a person or an agent operates; never display text. */
     id?: string;
     animate?: Animate;
-    align?: Operand<string>;
-    alignContent?: Operand<string>;
-    alignItems?: Operand<string>;
-    alignSelf?: Operand<string>;
+    align?: Operand<"auto" | "start" | "end" | "center" | "stretch" | "baseline" | "flex_start">;
+    alignContent?: Operand<"auto" | "start" | "end" | "center" | "stretch" | "baseline" | "flex_start">;
+    alignItems?: Operand<"auto" | "start" | "end" | "center" | "stretch" | "baseline" | "flex_start">;
+    alignSelf?: Operand<"auto" | "start" | "end" | "center" | "stretch" | "baseline" | "flex_start">;
     answer?: Operand;
     aspectRatio?: Operand<number>;
     autoColumns?: Operand;
@@ -155,18 +157,18 @@ export interface NodeProps {
     columnGap?: Operand<number | string>;
     columns?: Operand;
     description?: Operand<string>;
-    direction?: Operand<string>;
+    direction?: Operand<"row" | "column" | "row_reverse" | "column_reverse">;
     disabled?: Operand<boolean>;
-    display?: Operand<string>;
+    display?: Operand<"flex" | "grid" | "stack" | "none">;
     effect?: Operand;
     focusable?: Operand<boolean>;
     gap?: Operand<number | string>;
     glyphMotion?: Operand;
-    gridFlow?: Operand<string>;
+    gridFlow?: Operand<"row" | "column">;
     grow?: Operand<number>;
     height?: Operand<number | string>;
-    justify?: Operand<string>;
-    justifySelf?: Operand<string>;
+    justify?: Operand<"start" | "end" | "center" | "space_between" | "space_around" | "space_evenly">;
+    justifySelf?: Operand<"auto" | "start" | "end" | "center" | "stretch" | "baseline" | "flex_start">;
     label?: Operand<string>;
     left?: Operand<number | string>;
     /** A heading's level, 1 to 6: its value in the semantic tree when its role is heading. */
@@ -181,7 +183,7 @@ export interface NodeProps {
     motion?: string | { [slot: string]: Json };
     opacity?: Operand<number>;
     origin?: Operand;
-    overflow?: Operand<string>;
+    overflow?: Operand<"visible" | "clip" | "scroll">;
     padding?: Operand;
     paddingBottom?: Operand<number | string>;
     paddingLeft?: Operand<number | string>;
@@ -191,8 +193,8 @@ export interface NodeProps {
     paddingY?: Operand<number | string>;
     person?: Operand<boolean>;
     pixelEffect?: Operand;
-    pointerEvents?: Operand<string>;
-    position?: Operand<string>;
+    pointerEvents?: Operand<"auto" | "none" | "children">;
+    position?: Operand<"relative" | "absolute">;
     radii?: Operand;
     radius?: Operand<number | string>;
     readonly?: Operand<boolean>;
@@ -216,7 +218,7 @@ export interface NodeProps {
     visible?: Operand<boolean>;
     width?: Operand<number | string>;
     windowArea?: Operand<string>;
-    wrap?: Operand<string | boolean>;
+    wrap?: Operand<"no_wrap" | "wrap" | "wrap_reverse" | boolean>;
     onActivate?: Handler<{ [field: string]: Json }>;
     onBlur?: Handler<{ [field: string]: Json }>;
     onCloseRequest?: Handler<{ [field: string]: Json }>;

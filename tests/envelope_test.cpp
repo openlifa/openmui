@@ -20,6 +20,22 @@ int main() {
             "{\"kind\":\"result\",\"exitCode\":2}\n")));
     };
 
+    "a result carries the extra fields beside exitCode (openas §6.6)"_test = [] {
+        spec::Envelope e;
+        spec::Value next;
+        next.set("id", "note.save");
+        spec::Value extra;
+        extra.set("next", spec::Value::List{next});
+        extra.set("exitCode", 9);
+        e.data(spec::Value(1)).result(spec::exit_code::success, extra);
+        expect((e.exit_code().value_or(-1)) == (0)) << ("extra cannot change the exit code");
+        expect((e.records().back().json()) == (std::string(
+            "{\"kind\":\"result\",\"exitCode\":0,\"next\":[{\"id\":\"note.save\"}]}")));
+        spec::Envelope plain;
+        plain.result(1);
+        expect((plain.ndjson()) == (std::string("{\"kind\":\"result\",\"exitCode\":1}\n")));
+    };
+
     "data and the last data record"_test = [] {
         spec::Envelope e;
         e.phase("find").data(spec::Value(1)).data(spec::Value(2)).result(0);
