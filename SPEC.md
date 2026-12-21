@@ -14,7 +14,7 @@ the names of declared data files and of their snapshots' format (`$format`), and
 a document's node: its typed properties and the marks over its text (S-16, S-17);
 version 0.5 states the closed sets of a node's layout and input properties
 (V-5), which narrows what a document may write, and lets the final `result` carry
-fields beside `exitCode` (§9). The tables it refers to are in
+fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -290,10 +290,24 @@ and typed arguments.
   | `position` | `relative`, `absolute` |
   | `grid_flow` | `row`, `column` |
   | `pointer_events` | `auto`, `none`, `children` |
+  | `contain` | `none`, `size`, `inline_size` |
 
   A component that gives `align` or `wrap` a meaning of its own (a text's
   `align`, a text's and a carousel's `wrap`) states its own set in its contract;
   the table is for the nodes that have not.
+- **V-6** A node's `contain` (CSS's `contain: size` and `contain: inline-size`)
+  makes its size independent of what is inside it. With `size`, the node is
+  sized as if it had no children: in each axis its content size is zero, so its
+  size comes from its own `width` and `height`, their minimum and maximum, its
+  aspect ratio, its padding and border, and what its parent's layout gives it
+  (a flex item's grow and shrink, a stretch). With `inline_size` this holds
+  along the row axis only; its height is still its content's at the width it
+  ends with. Its children are then laid out within the size it ends with, as
+  they would be without containment; nothing inside it changes its size or the
+  layout of any node outside it. An implementation MAY therefore size a
+  contained node without measuring the nodes inside it, and MUST NOT lay out
+  its inside again while the node's own size and properties are unchanged.
+  The default, `none`, is the layout of V-2.
 
 ## 5. Contract ③: state and verbs
 
