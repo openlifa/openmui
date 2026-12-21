@@ -26,8 +26,8 @@ export interface Defined<Kind extends string> {
 
 // ── a component's contract (spec §11; component-binding §2) ─────────────
 
-/** A property's type: `bool`, `i32`, `i64`, `f64`, `string`, `color`, `enum` (with `values`), `list<string>`, `any`, or alternatives (`f64 | min | max`). */
-export type PropType = "bool" | "i32" | "i64" | "f64" | "string" | "color" | "enum" | "list<string>" | "any" | (string & {});
+/** A property's type: `bool`, `i32`, `i64`, `f64`, `string`, `color`, `path` (SVG path data), `enum` (with `values`), `list<string>`, `any`, or alternatives (`f64 | min | max`). */
+export type PropType = "bool" | "i32" | "i64" | "f64" | "string" | "color" | "path" | "enum" | "list<string>" | "any" | (string & {});
 /** An argument's type, written alone (`text: "string"`) or with its doc. */
 export type ArgType = PropType | { type: PropType; doc?: string };
 /** How much an action changes (openas §2.4). */

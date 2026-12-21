@@ -20,6 +20,7 @@ enum class PropType : std::uint8_t {
     f64,
     string,
     color,        // a theme colour token or #rrggbb[aa]
+    path,         // a shape's outline as SVG path data (a string): what a vector editor edits
     choice,       // one of the property's `values`
     string_list,
     any,
@@ -33,6 +34,7 @@ enum class PropType : std::uint8_t {
         case PropType::f64:         return "f64";
         case PropType::string:      return "string";
         case PropType::color:       return "color";
+        case PropType::path:        return "path";
         case PropType::choice:      return "enum";
         case PropType::string_list: return "list<string>";
         case PropType::any:         return "any";
