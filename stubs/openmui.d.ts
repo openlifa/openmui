@@ -147,6 +147,8 @@ export interface NodeProps {
     column?: Operand;
     columnGap?: Operand<number | string>;
     columns?: Operand;
+    /** Size containment (spec V-6): sized as if it were empty (`size`), or so along the row axis (`inline_size`). */
+    contain?: Operand<"none" | "size" | "inline_size">;
     description?: Operand<string>;
     direction?: Operand<"row" | "column" | "row_reverse" | "column_reverse">;
     disabled?: Operand<boolean>;

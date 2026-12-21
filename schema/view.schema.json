@@ -45,6 +45,7 @@
         "column",
         "column_gap",
         "columns",
+        "contain",
         "description",
         "direction",
         "disabled",
@@ -147,7 +148,8 @@
         "overflow": {"anyOf": [{"enum": ["visible", "clip", "scroll"]}, {"$ref": "#/$defs/oneway"}]},
         "position": {"anyOf": [{"enum": ["relative", "absolute"]}, {"$ref": "#/$defs/oneway"}]},
         "grid_flow": {"anyOf": [{"enum": ["row", "column"]}, {"$ref": "#/$defs/oneway"}]},
-        "pointer_events": {"anyOf": [{"enum": ["auto", "none", "children"]}, {"$ref": "#/$defs/oneway"}]}
+        "pointer_events": {"anyOf": [{"enum": ["auto", "none", "children"]}, {"$ref": "#/$defs/oneway"}]},
+        "contain": {"anyOf": [{"enum": ["none", "size", "inline_size"]}, {"$ref": "#/$defs/oneway"}]}
       }
     },
     "runtime_align": {
