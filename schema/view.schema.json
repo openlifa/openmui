@@ -2445,7 +2445,10 @@
           "type": "object",
           "properties": {
             "d": {
-              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "anyOf": [
+                {"type": "string", "description": "a shape's outline as SVG path data"},
+                {"$ref": "#/$defs/oneway"}
+              ],
               "description": "SVG path data: M L H V C S Q T A Z, absolute or relative. — default \"\""
             },
             "fill": {
@@ -4397,7 +4400,18 @@
             "type": "object",
             "properties": {
               "type": {
-                "enum": ["any", "bool", "color", "enum", "f64", "i32", "i64", "list<string>", "string"]
+                "enum": [
+                  "any",
+                  "bool",
+                  "color",
+                  "enum",
+                  "f64",
+                  "i32",
+                  "i64",
+                  "list<string>",
+                  "path",
+                  "string"
+                ]
               },
               "default": {},
               "bindable": {"type": "boolean"},

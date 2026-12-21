@@ -479,6 +479,12 @@ typed properties (with defaults and bindability), events, actions (with
 effects), key bindings, commands, parts and motion. The Core contracts are in
 registry/components and use the same format as any third-party contract.
 
+A property's type is `bool`, `i32`, `i64`, `f64`, `string`, `color` (a theme
+colour token or `#rrggbb[aa]`), `path` (a shape's outline as SVG path data: a
+string of `M L H V C S Q T A Z`, absolute or relative), `enum` (one of its
+`values`), `list<string>` or `any`. A `path` is a string to every reader; a
+tool that edits outlines (a vector editor, an agent drawing) knows it as one.
+
 A contract property may share its name with a property every node has
 (layout, look, motion, semantics: `runtime_property_name` in
 schema/view.schema.json). Its value then reaches both the component and the
