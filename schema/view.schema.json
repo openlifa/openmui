@@ -4373,6 +4373,7 @@
         "properties": {
           "type": {"enum": ["any", "bool", "double", "int", "list", "map", "string"]},
           "value": {},
+          "provided": {"type": "boolean"},
           "doc": {"type": "string"}
         },
         "additionalProperties": false

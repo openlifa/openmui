@@ -14,7 +14,8 @@ the names of declared data files and of their snapshots' format (`$format`), and
 a document's node: its typed properties and the marks over its text (S-16, S-17);
 version 0.5 states the closed sets of a node's layout and input properties
 (V-5), which narrows what a document may write, and lets the final `result` carry
-fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6). The tables it refers to are in
+fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6), and 0.5.5
+the signals a view document takes from its host (V-7). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -308,6 +309,16 @@ and typed arguments.
   contained node without measuring the nodes inside it, and MUST NOT lay out
   its inside again while the node's own size and properties are unchanged.
   The default, `none`, is the layout of V-2.
+- **V-7** A signal that a view document declares with `provided: true` is its
+  host's: whoever shows the document gives it, by its name and of the declared
+  type, and changes its value as it does any signal's; the document gives no
+  `value` for it. This is how a document written apart from the application
+  that shows it — an editor's view, a plugin's — is told what it shows. A host
+  MUST refuse to show a document one of whose provided signals it does not
+  give, and name the signal; it does not show it with a value of its own. A
+  host that shows one document in several places gives each place its own
+  signals or the same ones, as it chooses. A component document has no provided
+  signals: its state is its own, and it takes values through its interface.
 
 ## 5. Contract ③: state and verbs
 
