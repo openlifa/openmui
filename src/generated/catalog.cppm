@@ -277,6 +277,7 @@ inline constexpr PropInfo text_box_props[] = {
     {"password", PropType::boolean, {}, DefaultValue::of_bool(false), false, ""},
     {"placeholder", PropType::string, {}, DefaultValue::of_string(""), false, ""},
     {"readonly", PropType::boolean, {}, DefaultValue::of_bool(false), false, ""},
+    {"submit_on_enter", PropType::boolean, {}, DefaultValue::of_bool(false), false, "A multi-line field submits with Enter, as a message or a remark does; Shift+Enter is a new line."},
     {"text", PropType::string, {}, DefaultValue::of_string(""), true, ""},
 };
 inline constexpr ArgInfo text_box_event_changed_args[] = {{"text", "string"}};
@@ -295,7 +296,7 @@ inline constexpr ActionSpec text_box_actions[] = {
     {"set_value", Effect::reversible, text_box_action_set_value_args, "Replace the value (a slider's number, a text field's text, a select's choice).", ""},
 };
 inline constexpr KeyInfo text_box_keys[] = {{"Enter", "submit"}};
-inline constexpr CommandInfo text_box_commands[] = {{"submit", "Emit `submitted` (single-line fields)."}};
+inline constexpr CommandInfo text_box_commands[] = {{"submit", "Emit `submitted` (single-line fields, and multi-line ones with `submit_on_enter`)."}};
 inline constexpr std::string_view text_box_parts[] = {"caret", "field", "placeholder", "selection", "text"};
 inline constexpr MotionInfo text_box_motion[] = {{"caret", "motion.normal"}};
 inline constexpr ContractInfo text_box {"text_box", Role::text_box, "0.1", text_box_props, text_box_events, text_box_actions, text_box_keys, text_box_commands, text_box_parts, text_box_motion, "A single- or multi-line text field with selection, clipboard and input methods."};

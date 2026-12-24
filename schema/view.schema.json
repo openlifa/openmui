@@ -82,6 +82,7 @@
         "pixel_effect",
         "pointer_events",
         "position",
+        "priority",
         "radii",
         "radius",
         "readonly",
@@ -103,6 +104,7 @@
         "verb",
         "verb_args",
         "visible",
+        "when_folded",
         "width",
         "window_area",
         "wrap"
@@ -145,7 +147,7 @@
           ]
         },
         "display": {"anyOf": [{"enum": ["flex", "grid", "stack", "none"]}, {"$ref": "#/$defs/oneway"}]},
-        "overflow": {"anyOf": [{"enum": ["visible", "clip", "scroll"]}, {"$ref": "#/$defs/oneway"}]},
+        "overflow": {"anyOf": [{"enum": ["visible", "clip", "scroll", "fold"]}, {"$ref": "#/$defs/oneway"}]},
         "position": {"anyOf": [{"enum": ["relative", "absolute"]}, {"$ref": "#/$defs/oneway"}]},
         "grid_flow": {"anyOf": [{"enum": ["row", "column"]}, {"$ref": "#/$defs/oneway"}]},
         "pointer_events": {"anyOf": [{"enum": ["auto", "none", "children"]}, {"$ref": "#/$defs/oneway"}]},
@@ -443,28 +445,36 @@
           "properties": {
             "actors": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
-              "description": "Whose actions it shows: actors whose names begin with this. — default \"agent:\""
+              "description": "Whom it shows: participants (never this window's own person) whose names begin with this; empty: all. — default \"\""
             },
             "asking": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
               "description": "What the agent asks the person, in the application's words; empty: the card says only that it asks. — default \"\""
             },
+            "pace": {
+              "anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}],
+              "description": "How fast it is shown: 2 twice as fast, 0.5 half. What is done is done at once whatever this says. — default 1"
+            },
             "phrases": {
               "anyOf": [{}, {"$ref": "#/$defs/oneway"}],
               "description": "Its words in another language: a map from asks, taken_over, intends and hands_back to text ({agent} and {text} filled in)."
             },
+            "shown": {
+              "anyOf": [{"enum": ["full", "pointer", "marks", "off"]}, {"$ref": "#/$defs/oneway"}],
+              "description": "How much of what they do is shown: every act with its motion; the pointers going from place to place; where everyone is, nothing moving (as where the person wants less motion); nothing at all. — default \"full\""
+            },
             "skin": {
-              "anyOf": [{"enum": ["reticle", "none"]}, {"$ref": "#/$defs/oneway"}],
-              "description": "none: nothing drawn (another skin draws the same model). — default \"reticle\""
+              "anyOf": [{"enum": ["marks", "none"]}, {"$ref": "#/$defs/oneway"}],
+              "description": "none: nothing drawn (another skin draws the same model). — default \"marks\""
             },
             "trail": {
               "anyOf": [{"type": "integer"}, {"$ref": "#/$defs/oneway"}],
-              "description": "The steps before the current one it shows (0: none). — default 3"
+              "description": "The steps before the current one it tells (0: none), and joins by a dotted line where nothing moves (`shown` marks). — default 3"
             }
           },
           "propertyNames": {
             "anyOf": [
-              {"enum": ["actors", "asking", "phrases", "skin", "trail"]},
+              {"enum": ["actors", "asking", "pace", "phrases", "shown", "skin", "trail"]},
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
@@ -486,7 +496,7 @@
       },
       "required": ["type"],
       "additionalProperties": false,
-      "description": "Where another actor works now, the steps before, and what it waits for the person to answer: shown over the page, answering nothing."
+      "description": "Who else is at work here — where each points, types, has selected and holds, the steps before, what it waits for the person to answer: shown over the page, answering nothing."
     },
     "component.alert": {
       "type": "object",
@@ -567,6 +577,10 @@
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/binding"}],
               "description": "Whose: the initials and the colour come from it; the accessible name. — default \"\" (bindable)"
             },
+            "participant": {
+              "anyOf": [{"type": "integer"}, {"$ref": "#/$defs/oneway"}],
+              "description": "Of a participant at work here, the number they came in: the colour their marks are drawn in (none: the name's). — default -1"
+            },
             "shape": {
               "anyOf": [{"enum": ["circle", "square"]}, {"$ref": "#/$defs/oneway"}],
               "description": "default \"circle\""
@@ -582,7 +596,7 @@
           },
           "propertyNames": {
             "anyOf": [
-              {"enum": ["image", "name", "shape", "size", "status"]},
+              {"enum": ["image", "name", "participant", "shape", "size", "status"]},
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
@@ -1096,6 +1110,10 @@
               "anyOf": [{"type": "integer"}, {"$ref": "#/$defs/oneway"}],
               "description": "The lines it is tall enough for (more grow it). — default 8"
             },
+            "marks": {
+              "anyOf": [{}, {"$ref": "#/$defs/oneway"}],
+              "description": "Lines marked, a list of { from, to, hue }: where changes were made, where something is written. `from`, `to`: the first and the last, from 1. `hue`: whose colour, a participant's by the order they came (as their presence is drawn); -1 or absent the accent. New ones are scrolled to. — default []"
+            },
             "readonly": {
               "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
               "description": "default false"
@@ -1107,7 +1125,7 @@
           },
           "propertyNames": {
             "anyOf": [
-              {"enum": ["label", "language", "lines", "readonly", "text"]},
+              {"enum": ["label", "language", "lines", "marks", "readonly", "text"]},
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
@@ -1155,7 +1173,7 @@
             },
             "value": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/binding"}],
-              "description": "#rrggbb. — default \"#4f46e5\" (bindable)"
+              "description": "#rrggbb; empty: none chosen, said as –. — default \"#4f46e5\" (bindable)"
             }
           },
           "propertyNames": {
@@ -1857,6 +1875,59 @@
       "additionalProperties": false,
       "description": "More about the element before it, shown while it is pointed at or focused, and while the pointer is over the card."
     },
+    "component.icon": {
+      "type": "object",
+      "properties": {
+        "type": {"const": "icon"},
+        "id": {"$ref": "#/$defs/id"},
+        "notes": {"type": "string"},
+        "built_at": {"type": "string", "pattern": "^.+:[0-9]+:[0-9]+$"},
+        "props": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "description": "A theme token or #rrggbb. — default \"text_muted\""
+            },
+            "label": {
+              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "description": "What it says to a reader; empty: decoration, not in the tree's words. — default \"\""
+            },
+            "name": {
+              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "description": "The style's icon, or path data in a square of 24. — default \"\""
+            },
+            "size": {
+              "anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}],
+              "description": "Its side. — default 16"
+            }
+          },
+          "propertyNames": {
+            "anyOf": [
+              {"enum": ["color", "label", "name", "size"]},
+              {"$ref": "#/$defs/runtime_property_name"}
+            ]
+          },
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [
+            {"$ref": "#/$defs/runtime_values"},
+            {"$ref": "#/$defs/runtime_align"},
+            {"$ref": "#/$defs/runtime_wrap"}
+          ]
+        },
+        "on": {
+          "type": "object",
+          "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_event"}]},
+          "additionalProperties": {"$ref": "#/$defs/operations"}
+        },
+        "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "$comment": {"type": "string"}
+      },
+      "required": ["type"],
+      "additionalProperties": false,
+      "description": "An icon of the style by its name, at its size, in one of the theme's colours."
+    },
     "component.image": {
       "type": "object",
       "properties": {
@@ -2234,6 +2305,42 @@
       "additionalProperties": false,
       "description": "A command of a menu."
     },
+    "component.more": {
+      "type": "object",
+      "properties": {
+        "type": {"const": "more"},
+        "id": {"$ref": "#/$defs/id"},
+        "notes": {"type": "string"},
+        "built_at": {"type": "string", "pattern": "^.+:[0-9]+:[0-9]+$"},
+        "props": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "description": "Its name. — default \"More\""
+            }
+          },
+          "propertyNames": {"anyOf": [{"enum": ["label"]}, {"$ref": "#/$defs/runtime_property_name"}]},
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [
+            {"$ref": "#/$defs/runtime_values"},
+            {"$ref": "#/$defs/runtime_align"},
+            {"$ref": "#/$defs/runtime_wrap"}
+          ]
+        },
+        "on": {
+          "type": "object",
+          "propertyNames": {"anyOf": [{"enum": []}, {"$ref": "#/$defs/runtime_event"}]},
+          "additionalProperties": {"$ref": "#/$defs/operations"}
+        },
+        "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "$comment": {"type": "string"}
+      },
+      "required": ["type"],
+      "additionalProperties": false,
+      "description": "The way to what a row that folds left out: there while something is, a press lists it."
+    },
     "component.number_input": {
       "type": "object",
       "properties": {
@@ -2244,6 +2351,10 @@
         "props": {
           "type": "object",
           "properties": {
+            "buttons": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
+              "description": "The − and + at its ends; without them it is typed, dragged or stepped by the keys, and may be narrow. — default true"
+            },
             "digits": {
               "anyOf": [{"type": "integer"}, {"$ref": "#/$defs/oneway"}],
               "description": "Digits after the point shown. — default 0"
@@ -2264,19 +2375,46 @@
               "anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}],
               "description": "default -1e+300"
             },
+            "prefix": {
+              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "description": "What the number is, shown before it (x, W). — default \"\""
+            },
             "step": {"anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}], "description": "default 1"},
             "suffix": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
-              "description": "A unit shown after the number (px, %, kg). — default \"\""
+              "description": "A unit shown after the number (px, %, kg), left out where there is no room for it. — default \"\""
+            },
+            "unset": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
+              "description": "The number is what applies while none is set: shown quietly. — default false"
             },
             "value": {
               "anyOf": [{"type": "number"}, {"$ref": "#/$defs/binding"}],
               "description": "default 0 (bindable)"
+            },
+            "zeros": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
+              "description": "Zeros at the end of those digits are shown (320.500); without, 320.5 and 320. — default true"
             }
           },
           "propertyNames": {
             "anyOf": [
-              {"enum": ["digits", "disabled", "label", "max", "min", "step", "suffix", "value"]},
+              {
+                "enum": [
+                  "buttons",
+                  "digits",
+                  "disabled",
+                  "label",
+                  "max",
+                  "min",
+                  "prefix",
+                  "step",
+                  "suffix",
+                  "unset",
+                  "value",
+                  "zeros"
+                ]
+              },
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
@@ -3348,9 +3486,17 @@
         "props": {
           "type": "object",
           "properties": {
+            "first_least": {
+              "anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}],
+              "description": "The least room the first pane keeps, logical pixels; where both do not fit, each its part of what there is. — default 0"
+            },
             "label": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
               "description": "default \"\""
+            },
+            "last_least": {
+              "anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}],
+              "description": "The second's. — default 0"
             },
             "min": {
               "anyOf": [{"type": "number"}, {"$ref": "#/$defs/oneway"}],
@@ -3367,7 +3513,7 @@
           },
           "propertyNames": {
             "anyOf": [
-              {"enum": ["label", "min", "ratio", "vertical"]},
+              {"enum": ["first_least", "label", "last_least", "min", "ratio", "vertical"]},
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
@@ -3380,7 +3526,7 @@
         },
         "on": {
           "type": "object",
-          "propertyNames": {"anyOf": [{"enum": ["changed"]}, {"$ref": "#/$defs/runtime_event"}]},
+          "propertyNames": {"anyOf": [{"enum": ["changed", "committed"]}, {"$ref": "#/$defs/runtime_event"}]},
           "additionalProperties": {"$ref": "#/$defs/operations"}
         },
         "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
@@ -3728,6 +3874,10 @@
               "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
               "description": "default false"
             },
+            "submit_on_enter": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
+              "description": "A multi-line field submits with Enter, as a message or a remark does; Shift+Enter is a new line. — default false"
+            },
             "text": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/binding"}],
               "description": "default \"\" (bindable)"
@@ -3745,6 +3895,7 @@
                   "password",
                   "placeholder",
                   "readonly",
+                  "submit_on_enter",
                   "text"
                 ]
               },
@@ -4080,6 +4231,52 @@
       "additionalProperties": false,
       "description": "A few options side by side, each on or off on its own; each a toggle button of its own."
     },
+    "component.tool_button": {
+      "type": "object",
+      "properties": {
+        "type": {"const": "tool_button"},
+        "id": {"$ref": "#/$defs/id"},
+        "notes": {"type": "string"},
+        "built_at": {"type": "string", "pattern": "^.+:[0-9]+:[0-9]+$"},
+        "props": {
+          "type": "object",
+          "properties": {
+            "disabled": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
+              "description": "default false"
+            },
+            "label": {
+              "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
+              "description": "Its name: what it holds is not read. — default \"\""
+            },
+            "selected": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/binding"}],
+              "description": "On: what it opened is open, what it turns on is on. — default false (bindable)"
+            }
+          },
+          "propertyNames": {
+            "anyOf": [{"enum": ["disabled", "label", "selected"]}, {"$ref": "#/$defs/runtime_property_name"}]
+          },
+          "additionalProperties": {"$ref": "#/$defs/runtime_property"},
+          "allOf": [
+            {"$ref": "#/$defs/runtime_values"},
+            {"$ref": "#/$defs/runtime_align"},
+            {"$ref": "#/$defs/runtime_wrap"}
+          ]
+        },
+        "on": {
+          "type": "object",
+          "propertyNames": {"anyOf": [{"enum": ["activated"]}, {"$ref": "#/$defs/runtime_event"}]},
+          "additionalProperties": {"$ref": "#/$defs/operations"}
+        },
+        "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "$comment": {"type": "string"}
+      },
+      "required": ["type"],
+      "additionalProperties": false,
+      "description": "A quiet button made of what it holds, for tool bars and the heads of areas."
+    },
     "component.toolbar": {
       "type": "object",
       "properties": {
@@ -4182,14 +4379,26 @@
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/oneway"}],
               "description": "The model whose rows it shows: each row's `parent` field names its parent's key. — default \"\""
             },
+            "multiple": {
+              "anyOf": [{"type": "boolean"}, {"$ref": "#/$defs/oneway"}],
+              "description": "Several rows chosen at once: Ctrl adds one or takes it out, Shift the rows up to one. — default false"
+            },
+            "rows": {
+              "anyOf": [{}, {"$ref": "#/$defs/oneway"}],
+              "description": "The rows themselves, where no model has them: a list of { key, parent, label, icon, note, dots, children, doc, drag, into, beside }. `drag`: it can be dragged. `into`: others can be put into it (unsaid: one with children). `beside: false`: nothing goes before or after it."
+            },
+            "selected": {
+              "anyOf": [{"type": "array", "items": {"type": "string"}}, {"$ref": "#/$defs/binding"}],
+              "description": "The chosen rows' keys, where several may be. — default [] (bindable)"
+            },
             "value": {
               "anyOf": [{"type": "string"}, {"$ref": "#/$defs/binding"}],
-              "description": "The chosen row's key. — default \"\" (bindable)"
+              "description": "The chosen row's key: of several, the one chosen last. — default \"\" (bindable)"
             }
           },
           "propertyNames": {
             "anyOf": [
-              {"enum": ["expanded", "label", "model", "value"]},
+              {"enum": ["expanded", "label", "model", "multiple", "rows", "selected", "value"]},
               {"$ref": "#/$defs/runtime_property_name"}
             ]
           },
@@ -4202,7 +4411,12 @@
         },
         "on": {
           "type": "object",
-          "propertyNames": {"anyOf": [{"enum": ["activated", "changed"]}, {"$ref": "#/$defs/runtime_event"}]},
+          "propertyNames": {
+            "anyOf": [
+              {"enum": ["activated", "changed", "dropped", "hovered", "toggled"]},
+              {"$ref": "#/$defs/runtime_event"}
+            ]
+          },
           "additionalProperties": {"$ref": "#/$defs/operations"}
         },
         "animate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/transition"}},
@@ -4313,6 +4527,7 @@
         {"$ref": "#/$defs/component.form_field"},
         {"$ref": "#/$defs/component.grid"},
         {"$ref": "#/$defs/component.hover_card"},
+        {"$ref": "#/$defs/component.icon"},
         {"$ref": "#/$defs/component.image"},
         {"$ref": "#/$defs/component.kbd"},
         {"$ref": "#/$defs/component.link"},
@@ -4321,6 +4536,7 @@
         {"$ref": "#/$defs/component.markdown"},
         {"$ref": "#/$defs/component.menu"},
         {"$ref": "#/$defs/component.menu_item"},
+        {"$ref": "#/$defs/component.more"},
         {"$ref": "#/$defs/component.number_input"},
         {"$ref": "#/$defs/component.otp_input"},
         {"$ref": "#/$defs/component.pagination"},
@@ -4357,6 +4573,7 @@
         {"$ref": "#/$defs/component.toast"},
         {"$ref": "#/$defs/component.toggle"},
         {"$ref": "#/$defs/component.toggle_group"},
+        {"$ref": "#/$defs/component.tool_button"},
         {"$ref": "#/$defs/component.toolbar"},
         {"$ref": "#/$defs/component.tooltip"},
         {"$ref": "#/$defs/component.tree_view"},

@@ -23,6 +23,11 @@
           "type": "bool",
           "default": false
         },
+        "submit_on_enter": {
+          "type": "bool",
+          "default": false,
+          "doc": "A multi-line field submits with Enter, as a message or a remark does; Shift+Enter is a new line."
+        },
         "readonly": {
           "type": "bool",
           "default": false
@@ -101,7 +106,7 @@
       },
       "commands": {
         "submit": {
-          "doc": "Emit `submitted` (single-line fields)."
+          "doc": "Emit `submitted` (single-line fields, and multi-line ones with `submit_on_enter`)."
         }
       },
       "commands_doc": "Commands are key bindings that are not semantic actions: they act inside the component and are not offered to agents."

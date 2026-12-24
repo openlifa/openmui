@@ -160,6 +160,7 @@
         "password": { "anyOf": [ { "type": "boolean" }, { "$ref": "#/definitions/Binding" } ], "description": "" },
         "placeholder": { "anyOf": [ { "type": "string" }, { "$ref": "#/definitions/Binding" } ], "description": "" },
         "readonly": { "anyOf": [ { "type": "boolean" }, { "$ref": "#/definitions/Binding" } ], "description": "" },
+        "submit_on_enter": { "anyOf": [ { "type": "boolean" }, { "$ref": "#/definitions/Binding" } ], "description": "A multi-line field submits with Enter, as a message or a remark does; Shift+Enter is a new line." },
         "text": { "anyOf": [ { "type": "string" }, { "$ref": "#/definitions/Binding" } ], "description": "" }
       },
       "events": ["changed", "submitted"]

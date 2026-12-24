@@ -176,7 +176,8 @@ export interface NodeProps {
     motion?: string | { [slot: string]: Json };
     opacity?: Operand<number>;
     origin?: Operand;
-    overflow?: Operand<"visible" | "clip" | "scroll">;
+    /** `fold`: what the row has no room for is left out whole, the lowest `priority` of its children first (spec V-8). */
+    overflow?: Operand<"visible" | "clip" | "scroll" | "fold">;
     padding?: Operand;
     paddingBottom?: Operand<number | string>;
     paddingLeft?: Operand<number | string>;
@@ -188,6 +189,8 @@ export interface NodeProps {
     pixelEffect?: Operand;
     pointerEvents?: Operand<"auto" | "none" | "children">;
     position?: Operand<"relative" | "absolute">;
+    /** When it leaves a row that folds: the lowest first; 0 never (spec V-8). */
+    priority?: Operand<number>;
     radii?: Operand;
     radius?: Operand<number | string>;
     readonly?: Operand<boolean>;
@@ -209,6 +212,8 @@ export interface NodeProps {
     verb?: Operand<string>;
     verbArgs?: Operand;
     visible?: Operand<boolean>;
+    /** There only while the row it is in, which folds, has left something out (spec V-8). */
+    whenFolded?: Operand<boolean>;
     width?: Operand<number | string>;
     windowArea?: Operand<string>;
     wrap?: Operand<"no_wrap" | "wrap" | "wrap_reverse" | boolean>;
