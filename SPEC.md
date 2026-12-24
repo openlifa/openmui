@@ -14,8 +14,10 @@ the names of declared data files and of their snapshots' format (`$format`), and
 a document's node: its typed properties and the marks over its text (S-16, S-17);
 version 0.5 states the closed sets of a node's layout and input properties
 (V-5), which narrows what a document may write, and lets the final `result` carry
-fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6), and 0.5.5
-the signals a view document takes from its host (V-7). The tables it refers to are in
+fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6), 0.5.5
+the signals a view document takes from its host (V-7), and 0.5.6 a row that leaves out
+whole what it has no room for (V-8) and a multi-line field that submits with Enter
+(`text_box`'s `submit_on_enter`). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -287,7 +289,7 @@ and typed arguments.
   | `justify` | `start`, `end`, `center`, `space_between`, `space_around`, `space_evenly` |
   | `align`, `align_items`, `align_content`, `align_self`, `justify_self` | `auto`, `start`, `end`, `center`, `stretch`, `baseline`, `flex_start` |
   | `display` | `flex`, `grid`, `stack`, `none` |
-  | `overflow` | `visible`, `clip`, `scroll` |
+  | `overflow` | `visible`, `clip`, `scroll`, `fold` |
   | `position` | `relative`, `absolute` |
   | `grid_flow` | `row`, `column` |
   | `pointer_events` | `auto`, `none`, `children` |
@@ -319,6 +321,21 @@ and typed arguments.
   host that shows one document in several places gives each place its own
   signals or the same ones, as it chooses. A component document has no provided
   signals: its state is its own, and it takes values through its interface.
+- **V-8** A row or a column that does not wrap and whose `overflow` is `fold`
+  shows whole whatever it shows. Its children whose `priority` is above 0 (a
+  whole number up to 255; 0 is the default) may be left out. While what it holds
+  does not fit along its axis, one of them more is left out: the lowest
+  `priority` first, and among equals the last in order first, until the rest
+  fits or none that may be left out remains. A child that itself folds along the
+  same axis takes part with its own children, in that one order, so an item may
+  lose its words before it is left out; the outermost node that folds decides
+  for all of them. A child with `when_folded` is there exactly while something
+  is left out, its room counted: it is the way to what is. What is left out
+  takes no room, is not drawn, takes no input and is hidden in the semantic
+  tree; its state is kept. What is left out MUST follow from the sizes alone,
+  not from what was left out before, and MUST be decided by the layout of the
+  frame in which a size changes: no frame shows a part of what folding leaves
+  out. A node that folds clips nothing.
 
 ## 5. Contract ③: state and verbs
 

@@ -670,6 +670,7 @@ A single- or multi-line text field with selection, clipboard and input methods.
 | `password` | bool | false |  |  |
 | `placeholder` | string | "" |  |  |
 | `readonly` | bool | false |  |  |
+| `submit_on_enter` | bool | false |  | A multi-line field submits with Enter, as a message or a remark does; Shift+Enter is a new line. |
 | `text` | string | "" | yes |  |
 
 | Event | Arguments | Coalesced |
