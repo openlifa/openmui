@@ -209,7 +209,7 @@ export declare function text(props?: TextProps, children?: Children): View;
 
 /** A single- or multi-line text field with selection, clipboard and input methods.
  *  In the spec's registry: portable to any openmui runtime. */
-export interface TextBoxProps extends Omit<NodeProps, "disabled" | "label" | "maxLength" | "multiline" | "origin" | "password" | "placeholder" | "readonly" | "text"> {
+export interface TextBoxProps extends Omit<NodeProps, "disabled" | "label" | "maxLength" | "multiline" | "origin" | "password" | "placeholder" | "readonly" | "submitOnEnter" | "text"> {
     disabled?: Operand<boolean>;
     /** The accessible name when no visible label is associated. */
     label?: Operand<string>;
@@ -219,6 +219,8 @@ export interface TextBoxProps extends Omit<NodeProps, "disabled" | "label" | "ma
     password?: Operand<boolean>;
     placeholder?: Operand<string>;
     readonly?: Operand<boolean>;
+    /** A multi-line field submits with Enter, as a message or a remark does; Shift+Enter is a new line. */
+    submitOnEnter?: Operand<boolean>;
     /** Two-way: a signal given here is written back. */
     text?: Operand<string>;
     onChanged?: Handler<{ text: string; }>;

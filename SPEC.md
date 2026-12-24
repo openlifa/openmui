@@ -16,7 +16,8 @@ version 0.5 states the closed sets of a node's layout and input properties
 (V-5), which narrows what a document may write, and lets the final `result` carry
 fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6), 0.5.5
 the signals a view document takes from its host (V-7), and 0.5.6 a row that leaves out
-whole what it has no room for (V-8). The tables it refers to are in
+whole what it has no room for (V-8) and a multi-line field that submits with Enter
+(`text_box`'s `submit_on_enter`). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
