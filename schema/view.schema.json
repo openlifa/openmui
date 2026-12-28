@@ -461,7 +461,7 @@
             },
             "shown": {
               "anyOf": [{"enum": ["full", "pointer", "marks", "off"]}, {"$ref": "#/$defs/oneway"}],
-              "description": "How much of what they do is shown: every act with its motion; the pointers going from place to place; where everyone is, nothing moving (as where the person wants less motion); nothing at all. — default \"full\""
+              "description": "How much of what they do is shown: every act with its motion; the pointers going from place to place; where everyone is, nothing moving (as where the person wants less motion, and in a program that has no motions of acts); nothing at all. — default \"full\""
             },
             "skin": {
               "anyOf": [{"enum": ["marks", "none"]}, {"$ref": "#/$defs/oneway"}],
