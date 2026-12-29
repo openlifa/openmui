@@ -10,9 +10,9 @@ import :types;
 
 export namespace omui::spec {
 
-inline constexpr std::string_view version = "0.5";
+inline constexpr std::string_view version = "0.6";
 inline constexpr int version_major = 0;
-inline constexpr int version_minor = 5;
+inline constexpr int version_minor = 6;
 
 struct RoleInfo {
     std::string_view name;

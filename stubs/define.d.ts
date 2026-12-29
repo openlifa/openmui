@@ -1,6 +1,6 @@
 // openmui/define — the specification's data formats written as TypeScript
 // data modules (D-139, D-157): a component's contract, a native module's
-// contract, a view document. Written by hand and normative; a module's
+// contract. Written by hand and normative; a module's
 // default export is one define call, evaluated to the JSON the tools read:
 //
 //     import { defineContract } from "openmui/define";
@@ -97,8 +97,3 @@ export interface NativeModule {
 
 /** A native module's contract, by name: `defineNative({ fuzzy: { … } })`. */
 export declare function defineNative(modules: { [name: string]: NativeModule }): Defined<"native">;
-
-// ── a view document (the view schema, schema/view.schema.json) ──────────
-
-/** A view document: an element tree with its signals, models and handlers, as JSON. */
-export declare function defineView(document: { [field: string]: Json }): Defined<"view">;
