@@ -1,4 +1,4 @@
-# The openmui specification, version 0.5
+# The openmui specification, version 0.6
 
 Status: draft. This document is normative. Version 0.2 added the view
 document, the expression language, the Script Binding Profile and the
@@ -17,7 +17,9 @@ version 0.5 states the closed sets of a node's layout and input properties
 fields beside `exitCode` (§9); 0.5.4 adds a node's size containment (V-6), 0.5.5
 the signals a view document takes from its host (V-7), and 0.5.6 a row that leaves out
 whole what it has no room for (V-8) and a multi-line field that submits with Enter
-(`text_box`'s `submit_on_enter`). The tables it refers to are in
+(`text_box`'s `submit_on_enter`); version 0.6 writes a view that another program
+shows with the builders (V-9, V-10) and takes `defineView` out of
+stubs/define.d.ts. The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -36,7 +38,7 @@ What is settled and what still moves, in this draft:
   the minor version and is named in this paragraph's list of versions.
 - **Moving**: the motion registry and its recipes (§10), the component
   contracts and the view schema (§11), and the extensions (§16). Additions are
-  expected in 0.5's patch versions; what they hold today may still be renamed
+  expected in 0.6's patch versions; what they hold today may still be renamed
   or reshaped, in a minor version.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. Each
@@ -336,6 +338,27 @@ and typed arguments.
   not from what was left out before, and MUST be decided by the layout of the
   frame in which a size changes: no frame shows a part of what folding leaves
   out. A node that folds clips nothing.
+- **V-9** A module is a view when its default export is `view(name, root)`
+  (stubs/openmui.d.ts), `root` made with the builders a script mounts a view
+  with. Whoever shows it evaluates the module once and shows the view document
+  the call gives; no function of the module is called afterwards. The document
+  has the elements, ids, properties, conditionals, loops and slots of the calls,
+  so the tree is the one the same calls give a script (V-1, S-8). In it:
+  - a signal the module makes with `signal(initial, name)` is declared by that
+    name, and one it is given with `given(name, example)` is declared
+    `provided` (V-7); the type is the initial value's or the example's, or the
+    one the call names;
+  - an operand is an expression (V-3), and `expr(text)` one by its text;
+  - a handler says what is done (V-4): `set`, `run` (invoke a verb), `emit`, or
+    a list of them in order. A function there is an error, for nothing would
+    call it.
+
+  A module that reads what is outside it (a clock, a random number, the network,
+  the runtime's state) is refused: its value is the same each time.
+- **V-10** A property written `{"signal": name}` in a view document follows the
+  signal of that name; where the property is `bindable` it is bound two ways,
+  as `{"bind": name}` binds it. It is what a view module writes for a signal
+  given to a property.
 
 ## 5. Contract ③: state and verbs
 
@@ -565,7 +588,7 @@ the bus: `none`, `read`, `reversible`, `irreversible` or `external` (the
 default). A build MAY leave the bus interface out altogether; it then answers
 nothing, to anyone.
 
-## 15. Not addressed by 0.5
+## 15. Not addressed by 0.6
 
 How grants are stored and carried, their expiry, and budgets (openas §8); mapping to native controls
 of other frameworks beyond the Core profile; world-space UI, gamepad

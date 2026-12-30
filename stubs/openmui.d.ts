@@ -17,8 +17,8 @@
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 
 /** A value, or an expression of one, or a signal holding one: what a property and an operator take.
- *  Text may also be a message (`tr("inbox.count", { count })`). */
-export type Operand<T = unknown> = T | Expr<T> | Signal<T> | (unknown extends T ? Tr : [T] extends [string] ? Tr : never);
+ *  Text may also be a message (`tr("inbox.count", { count })`), and a list one of these for each of its items. */
+export type Operand<T = unknown> = T | Expr<T> | Signal<T> | (unknown extends T ? Tr : [T] extends [string] ? Tr : [T] extends [readonly (infer Item)[]] ? readonly Operand<Item>[] : never);
 
 /** An expression the runtime evaluates (CEL-compatible text, registry/expr.json), with the signals it reads.
  *  `T` documents what it gives; the language is typed when the runtime reads it, so any expression fits any property. */
@@ -74,8 +74,14 @@ export declare class Signal<T = unknown> {
     neg(): Expr<number>;
 }
 
-/** A signal of the runtime; `key` keeps its value across a reload. */
-export declare function signal<T>(initial: T, key?: string): Signal<T>;
+/** What a signal holds, as a view document says it. */
+export type SignalType = "bool" | "int" | "double" | "string" | "list" | "map" | "any";
+/** A signal of the runtime; `key` keeps its value across a reload, and is its name in a view. `type`: in a view, where the
+ *  initial value does not say it (a double that begins as 0). */
+export declare function signal<T>(initial: T, key?: string, type?: SignalType): Signal<T>;
+/** In a view: a signal that whoever shows it gives, by its name; `example` says what is in it. A map's fields are its own
+ *  (`state.view`); one that is called as a signal's method is, is `state.field("value")`. */
+export declare function given<T>(name: string, example: T, type?: SignalType): { at(index: Operand<number | string>): Row; field(name: string): Row } & Signal<T> & { readonly [field: string]: Row };
 
 export declare function add(a: Operand, b: Operand): Expr;
 export declare function sub(a: Operand<number>, b: Operand<number>): Expr<number>;
@@ -95,15 +101,19 @@ export declare function not(a: Operand<boolean>): Expr<boolean>;
 /** A built-in function of the expression language (registry/expr.json): `call("max", a, b)`. */
 export declare function call(name: string, ...args: Operand[]): Expr;
 /** `fmt("{} to go", remaining)`: text with the arguments in its braces. */
-export declare function fmt(pattern: string, ...args: Operand[]): Expr<string>;
-/** `select(cond, then, otherwise)`: one of two values as the condition says. */
-export declare function select<T>(cond: Operand<boolean>, then: Operand<T>, otherwise: Operand<T>): Expr<T>;
+export declare function fmt(pattern: Operand<string>, ...args: Operand[]): Expr<string>;
+/** In a view: an expression by its text, where the functions here do not reach. */
+export declare function expr<T = unknown>(text: string): Expr<T>;
+/** `select(cond, then, otherwise)`: one of two values as the condition says; either may be a message. */
+export declare function select<T, U = T>(cond: Operand<boolean>, then: Operand<T> | Tr, otherwise: Operand<U> | Tr): Expr<T | U>;
 
 /** A message by its key, its arguments by name (MessageFormat 2): `tr("inbox.count", { count })`. */
 export declare class Tr {
     readonly key: string;
 }
 export declare function tr(key: string, args?: { [name: string]: Operand }): Tr;
+/** Its key worked out, or a row all its arguments: `tr(select(seat.taken, "seat.taken", "seat.free"), seat)`. */
+export declare function tr(key: Operand<string>, args?: Expr | { [name: string]: Operand }): Expr<string>;
 
 /** A view: what a builder, `when`, `each` and `slot` make; `mount` shows one. */
 export declare class Element {
@@ -113,14 +123,15 @@ export type View = Element;
 /** What an element contains: elements, lists of them; `null`, `undefined` and `false` are left out. */
 export type Children = View | null | undefined | false | readonly Children[];
 
-/** A handler of an event: the event's arguments, and in a list the rows it sits in (`event.rows.row.key`). */
-export type Handler<Args = {}> = (event: Args & { readonly rows: any }) => void;
+/** A handler of an event: the event's arguments, and in a list the rows it sits in (`event.rows.row.key`). In a view, what is
+ *  done, said: `run(…)`, `set(…)`, `emit(…)`, or a list of them, done in order. */
+export type Handler<Args = {}> = ((event: Args & { readonly rows: any }) => void) | Does | readonly Does[];
 
 /** How a property changes over time: a style's motion rule by name, or the transition itself. */
 export type Animate = { [property: string]: string | { [field: string]: Json } };
 
 /** A row of a model as a view of it reads it: each field an expression (`row.title`, `row.author.name`). */
-export type Row = Expr & { readonly [field: string]: Row };
+export type Row = { at(index: Operand<number | string>): Row; field(name: string): Row } & Expr & { readonly [field: string]: Row };
 
 /** What every node takes besides its own properties (spec S-8, the view schema's runtime properties).
  *  A length is in logical pixels or a theme's token (`gap: "m"`, `radius: "small"`, `padding: "xl"`).
@@ -242,8 +253,9 @@ export interface NodeProps {
 
 /** A region shown while the condition holds, `otherwise` when it does not. */
 export declare function when(cond: Operand<boolean>, then: Children, otherwise?: Children): View;
-/** A view of every row of a model, kept by key; `where` filters by the row's own fields. */
-export declare function each(model: string, body: (row: Row) => View, where?: Operand<boolean> | ((row: Row) => Operand<boolean>)): View;
+/** A view of every row of a model, kept by key; `where` filters by the row's own fields. In a view the rows may be a list that
+ *  an expression gives (`group.items`). */
+export declare function each(model: string | Model | Expr, body: (row: Row) => View, where?: Operand<boolean> | ((row: Row) => Operand<boolean>)): View;
 /** A place another view fills: a view document mounted under its name, or `mount(name, …)`. */
 export declare function slot(name: string): View;
 
@@ -273,14 +285,37 @@ export interface TaskStep {
 /** A task to begin with: something an agent new to the application can get done here, and the steps that do it, run as written. An OmuiError says why when it is refused: a name not lower-case words joined by hyphens, or taken; no summary or no step; a step neither a verb nor a node's action; a verb not registered or the person's alone; a step that needs an answer and is not a dry run. */
 export declare function task(name: string, options: { summary: string; steps: TaskStep[] }): void;
 
-/** A model of the runtime: rows a view shows with `each`. */
-export interface Model<T = any> {
+/** A model of the runtime: rows a view shows with `each`, and an expression counts (`call("size", model("inbox"))`). */
+export interface Model<T = any> extends Expr<T[]> {
     rows(): T[];
     splice(from: number, remove: number, rows?: T[]): void;
     push(rows: T[]): void;
     clear(): void;
 }
 export declare function model<T = any>(name: string): Model<T>;
+
+// ── a view as data (0.6) ─────────────────────────────────────────────────
+//
+// A program shows what another brings — a plugin's place, a card — with no script of that one running: its module is
+// evaluated once and gives a view document. It is written with the same builders. What it uses it declares; what an event
+// does it says.
+//
+//     const open = given("open", "");
+//     export default view("find", button({ id: "find.close", text: tr("close"), onActivated: [run("find.close"), set(open, "")] }));
+
+/** What an event does, said and not run: by the runtime, where there is no script. A script may give it to a handler, too. */
+export interface Does {
+    readonly __does: true;
+}
+/** A verb invoked, its arguments by name. */
+export declare function run(verb: string, args?: { [name: string]: Operand }): Does;
+export declare function set<T>(signal: Signal<T>, value: Operand<T>): Does;
+/** An event of the view's own, for whoever shows it. */
+export declare function emit(event: string, args?: { [name: string]: Operand }): Does;
+/** What the event brings, in the arguments of what it does: `run("note.rename", { to: event.value })`. */
+export declare const event: Row;
+/** The document a module's default export is. Its elements are made once; no function of the module's is called again. */
+export declare function view(name: string, root: View): { readonly kind: "view"; readonly format: string; readonly value: Json };
 
 /** The runtime's theme: a theme, then overlays — `theme("dark", "compact")`. */
 export declare function theme(...layers: string[]): void;

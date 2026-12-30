@@ -225,6 +225,17 @@
         },
         {
           "type": "object",
+          "properties": {
+            "signal": {
+              "type": "string",
+              "description": "a signal: two-way where the property is bindable, else read"
+            }
+          },
+          "required": ["signal"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
           "properties": {"value": {}},
           "required": ["value"],
           "additionalProperties": false
@@ -252,6 +263,17 @@
           "type": "object",
           "properties": {"bind": {"type": "string", "description": "a signal, or a bindable interface property"}},
           "required": ["bind"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "signal": {
+              "type": "string",
+              "description": "a signal: two-way where the property is bindable, else read"
+            }
+          },
+          "required": ["signal"],
           "additionalProperties": false
         },
         {
