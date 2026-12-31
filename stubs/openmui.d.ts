@@ -237,6 +237,7 @@ export interface NodeProps {
     onGamepadDisconnect?: Handler<{ [field: string]: Json }>;
     onGamepadDown?: Handler<{ [field: string]: Json }>;
     onGamepadUp?: Handler<{ [field: string]: Json }>;
+    onHold?: Handler<{ [field: string]: Json }>;
     onKeyDown?: Handler<{ [field: string]: Json }>;
     onKeyUp?: Handler<{ [field: string]: Json }>;
     onPointerCancel?: Handler<{ [field: string]: Json }>;

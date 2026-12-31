@@ -19,7 +19,7 @@ the signals a view document takes from its host (V-7), and 0.5.6 a row that leav
 whole what it has no room for (V-8) and a multi-line field that submits with Enter
 (`text_box`'s `submit_on_enter`); version 0.6 writes a view that another program
 shows with the builders (V-9, V-10) and takes `defineView` out of
-stubs/define.d.ts. The tables it refers to are in
+stubs/define.d.ts; 0.6.1 adds a press held still, `hold` (P-1). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -411,6 +411,13 @@ object whose `type` is one of `pointer`, `wheel`, `key`, `text`, `preedit`,
 `focus`, `resize`, `close` or `gamepad`; [schema/input.schema.json](schema/input.schema.json)
 states every field. Keys are named as in chords (`PageUp`, `A`); coordinates
 are logical pixels in window space.
+
+- **P-1** A node MAY take a `hold`: the primary press of any pointer, kept still
+  on it for the host's long-press time. The nearest node, from what was pressed
+  towards the root, that handles `hold` and is not disabled takes it; its fields
+  `x` and `y` are the place in that node's own coordinates. The press then
+  activates nothing and opens no context menu. A touch kept still where nothing
+  takes a hold asks for the context menu (`context`).
 
 A **gamepad** is reduced to the standard set, named by position, not by the
 label on the device:

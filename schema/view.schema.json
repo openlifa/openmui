@@ -192,6 +192,7 @@
         "gamepad_disconnect",
         "gamepad_down",
         "gamepad_up",
+        "hold",
         "key_down",
         "key_up",
         "pointer_cancel",
