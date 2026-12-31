@@ -414,10 +414,10 @@ are logical pixels in window space.
 
 - **P-1** A node MAY take a `hold`: the primary press of any pointer, kept still
   on it for the host's long-press time. The nearest node, from what was pressed
-  towards the root, that handles `hold` and is not disabled takes it; its fields
-  `x` and `y` are the place in that node's own coordinates. The press then
-  activates nothing and opens no context menu. A touch kept still where nothing
-  takes a hold asks for the context menu (`context`).
+  towards the root, that handles `hold` takes it, unless a disabled node is met
+  first; its fields `x` and `y` are the place in that node's own coordinates.
+  The press then activates nothing and opens no context menu. A touch kept still
+  where nothing takes a hold asks for the context menu (`context`).
 
 A **gamepad** is reduced to the standard set, named by position, not by the
 label on the device:
