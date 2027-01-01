@@ -54,7 +54,7 @@ constexpr int kWait = 600;
 
 }  // namespace
 
-Reading::Reading(Limits limits) : limits_(limits) { waits_.push_back(line(Asked::snapshot, Value{}.set("op", "snapshot"))); }
+Reading::Reading(Limits limits) : limits_(limits) { waits_.push_back(line(Asked::snapshot, Value{}.set("op", "snapshot").set("children_limit", 0))); }
 
 std::string Reading::line(Asked what, Value request) {
     asked_.emplace(++number_, what);
@@ -132,6 +132,8 @@ std::expected<void, std::string> Reading::hears(std::string_view text) {
         if (!data) return std::unexpected(std::format("data that is not there, deeper than {} or with a text of more than {} bytes", limits_.depth, limits_.text));
         return took(what, *data);
     }
+    if (*kind == "error" && what == Asked::wait)
+        if (const auto why = root.find("code"); why != root.end() && *why == std::string_view(spec::error_code::timeout)) late_ = true;
     if (*kind != "result") return {};
     const auto code = root.find("exitCode");
     const bool done = code != root.end() && code->is_number_integer() && code->get<std::int64_t>() == 0;
@@ -144,7 +146,7 @@ std::expected<void, std::string> Reading::hears(std::string_view text) {
             waits_.push_back(line(Asked::wait, Value{}.set("op", "wait").set("changed", true).set("timeout", kWait)));
             return {};
         case Asked::wait:
-            if (!done) return std::unexpected("a program that does not say when its tree changes");
+            if (!done && !std::exchange(late_, false)) return std::unexpected("a program that does not say when its tree changes");
             waits_.push_back(line(Asked::changes, Value{}.set("op", "changes")));
             return {};
     }

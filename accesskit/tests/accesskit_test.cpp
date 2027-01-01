@@ -206,6 +206,17 @@ int main() {
         expect(!heard(R"({"kind":"result","exitCode":1,"re":1})")) << "no tree";
         expect(!heard(R"({"kind":"data","data":{"nodes":[{"role":"button"}]},"re":1})") && !heard(R"({"kind":"data","data":{"nodes":[]},"re":1})") && !heard(R"({"kind":"data","data":7,"re":1})"));
         expect(!heard(R"({"kind":"notice","text":"hello"})", {.message = 8}));
+        // A wait that ends because nothing changed is no end.
+        const auto waited = [](std::string_view code) {
+            Reading reading;
+            (void)reading.says();
+            (void)reading.hears(R"({"kind":"data","data":{"nodes":[{"id":"app","role":"application"}]},"re":1})");
+            (void)reading.hears(R"({"kind":"result","exitCode":0,"re":1})");
+            (void)reading.says();
+            (void)reading.hears(std::format(R"({{"kind":"error","code":"{}","text":"","re":2}})", code));
+            return reading.hears(R"({"kind":"result","exitCode":3,"re":2})").has_value() && reading.says().has_value();
+        };
+        expect(waited("timeout") && !waited("invalid-argument"));
         std::string deep = R"({"kind":"data","data":{"nodes":[{"id":"app","role":"group","value":)" + std::string(100'000, '[') + std::string(100'000, ']') + "}]},\"re\":1}";
         expect(!heard(deep)) << "a value without an end of depth";
     };

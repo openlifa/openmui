@@ -55,6 +55,7 @@ private:
     std::uint64_t                                                  keys_ = 0, revision_ = 0, number_ = 0;
     std::map<std::uint64_t, Asked>                                 asked_;
     std::deque<std::string>                                        waits_;   // lines to say
+    bool                                                           late_ = false;  // nothing changed for as long as was waited
 };
 
 // One window: the part of a program's tree whose picture it is.
