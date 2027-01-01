@@ -76,3 +76,9 @@ jobs:
 
       - name: Test
         run: mcpp test
+
+      # Where AccessKit is published for.
+      - name: The tree for a screen reader
+        if: matrix.os != 'ubuntu-24.04-arm'
+        run: mcpp test
+        working-directory: accesskit

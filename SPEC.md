@@ -486,12 +486,20 @@ spatial range), `act` (call, with an actor), `invoke` (call: an application
 verb, with an actor; S-1 as for `act`), `undo` and `redo` (call: a scope's
 history, with an actor; S-12), `history` (call: what can be undone and
 redone), `transaction` (call: steps of `act`, with an actor; S-13), `wait`
-(call: a node appears, a state changes, an animation is `settled`; with a
-timeout), `capture` (optional: a node's pixels as PNG, or with `format`
+(call: a node appears, a state changes, an animation is `settled`, or, with
+`changed`, the tree is not as the caller's last `snapshot` or `changes` told
+it; with a timeout), `capture` (optional: a node's pixels as PNG, or with `format`
 `svg` its picture as SVG — each node's drawing a group marked `data-node`
 with its path, what SVG cannot express kept as pixels marked `data-island`
 and listed). `act`, `invoke`, `undo`, `redo` and `transaction` take
 `dry_run` (S-13).
+
+**Over a connection** that carries bytes alone, each request is one line, a JSON
+object with the operation as `op`, its arguments beside it and `re`, a number of
+the caller's; each record of its answer has that `re`. Who reads a tree all the
+time asks for `snapshot`, then `wait` with `changed`, and after each answer to
+that for `changes`. What a caller reads from a program has bounds of the
+caller's, and what is beyond them ends the connection.
 
 Calls answer with envelopes: newline-delimited JSON records of kinds `phase`,
 `progress`, `log`, `notice`, `error`, `data` and a final `result` with

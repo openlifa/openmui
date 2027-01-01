@@ -25,7 +25,7 @@ are generated from `registry/`; edit the registry, not them.
 
 ```toml
 [dependencies]
-openlifa.openmui = "0.6.0"
+openlifa.openmui = "0.6.2"
 ```
 
 ```cpp
@@ -34,6 +34,9 @@ import openmui.spec;
 auto actor = omui::spec::Actor::parse("agent:reader;via=person:alice");
 const auto& slider = omui::spec::catalog::slider;   // a Core component's contract
 ```
+
+[accesskit/](accesskit) is a package of its own, `openlifa.openmui-accesskit`: a program's tree for the
+system's screen reader.
 
 Builds on [openas](https://github.com/openlifa/openas) for actors, effects,
 grants and the envelope.
