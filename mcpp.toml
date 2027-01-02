@@ -6,6 +6,11 @@
 # generated from registry/; stubs/openmui.d.ts (the scripts' binding API) and
 # stubs/define.d.ts (the data formats' define functions) are written by hand
 # and normative. Standard library only.
+#
+# accesskit/ is a package of its own beside it; whoever depends on it by this repository finds it by the workspace.
+[workspace]
+members = ["accesskit"]
+
 [package]
 namespace   = "openlifa"
 name        = "openmui"
