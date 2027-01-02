@@ -85,8 +85,7 @@
      "state": [
       "focusable",
       "checked"
-     ],
-     "value": true
+     ]
     },
     {
      "actions": [
@@ -116,16 +115,16 @@
      ],
      "id": "main/volume",
      "name": "Volume",
+     "properties": {
+      "max": 100,
+      "min": 0,
+      "step": 5
+     },
      "role": "slider",
      "state": [
       "focusable"
      ],
-     "value": {
-      "max": 100,
-      "min": 0,
-      "step": 5,
-      "value": 40
-     }
+     "value": 40
     },
     {
      "actions": [

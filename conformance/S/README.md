@@ -6,7 +6,7 @@ A scenario (`<name>.scenario.xdef.json`) is a view, its state and a sequence of 
 |---|---|---|
 | JavaScript | `lang/js/tests/cts.js` | `lang/js/tests/js_test.cpp`, through `openmui.cts` |
 
-The trace is semantic. Its trees are the agent protocol's nodes (id, role, name, value, states, actions) without `bounds`, and an empty list and an empty map are the same value. A layout change therefore leaves the traces alone. A change of meaning shows as a difference, with the step it happened at. `OMUI_CTS_WRITE=1` writes the traces instead of comparing them, for a change that is meant; review the diff.
+The trace is semantic. Its trees are the agent protocol's nodes (id, role, name, value, properties, states, actions) without `bounds`, and an empty list and an empty map are the same value. A layout change therefore leaves the traces alone. A change of meaning shows as a difference, with the step it happened at. `OMUI_CTS_WRITE=1` writes the traces instead of comparing them, for a change that is meant; review the diff.
 
 ## The file
 

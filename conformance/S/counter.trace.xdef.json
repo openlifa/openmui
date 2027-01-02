@@ -103,16 +103,16 @@
      ],
      "id": "main/goal",
      "name": "Goal",
+     "properties": {
+      "max": 10,
+      "min": 1,
+      "step": 1
+     },
      "role": "slider",
      "state": [
       "focusable"
      ],
-     "value": {
-      "max": 10,
-      "min": 1,
-      "step": 1,
-      "value": 3
-     }
+     "value": 3
     },
     {
      "id": "main/negative",
@@ -247,16 +247,16 @@
      ],
      "id": "main/goal",
      "name": "Goal",
+     "properties": {
+      "max": 10,
+      "min": 1,
+      "step": 1
+     },
      "role": "slider",
      "state": [
       "focusable"
      ],
-     "value": {
-      "max": 10,
-      "min": 1,
-      "step": 1,
-      "value": 3
-     }
+     "value": 3
     },
     {
      "id": "main/negative",
@@ -403,16 +403,16 @@
      ],
      "id": "main/goal",
      "name": "Goal",
+     "properties": {
+      "max": 10,
+      "min": 1,
+      "step": 1
+     },
      "role": "slider",
      "state": [
       "focusable"
      ],
-     "value": {
-      "max": 10,
-      "min": 1,
-      "step": 1,
-      "value": 1
-     }
+     "value": 1
     },
     {
      "id": "main/negative",
@@ -547,16 +547,16 @@
      ],
      "id": "main/goal",
      "name": "Goal",
+     "properties": {
+      "max": 10,
+      "min": 1,
+      "step": 1
+     },
      "role": "slider",
      "state": [
       "focusable"
      ],
-     "value": {
-      "max": 10,
-      "min": 1,
-      "step": 1,
-      "value": 1
-     }
+     "value": 1
     },
     {
      "id": "main/negative",
@@ -687,16 +687,16 @@
      ],
      "id": "main/goal",
      "name": "Goal",
+     "properties": {
+      "max": 10,
+      "min": 1,
+      "step": 1
+     },
      "role": "slider",
      "state": [
       "focusable"
      ],
-     "value": {
-      "max": 10,
-      "min": 1,
-      "step": 1,
-      "value": 1
-     }
+     "value": 1
     },
     {
      "id": "main/negative",

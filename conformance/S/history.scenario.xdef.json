@@ -25,7 +25,7 @@
       {"get": "volume", "expect": 40},
       {"act": "main/volume", "action": "increment", "dry_run": true, "expect": "ok"},
       {"get": "volume", "expect": 40},
-      {"tree": "main", "expect": {"main/wifi": {"value": true}, "main/note": {"value": ""}}},
+      {"tree": "main", "expect": {"main/wifi": {"state": ["focusable", "checked"]}, "main/note": {"value": ""}}},
       {"act": "app", "action": "undo"},
       {"act": "app", "action": "undo"},
       {"get": "wifi", "expect": false},
