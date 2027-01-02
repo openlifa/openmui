@@ -133,7 +133,7 @@ std::expected<void, std::string> Reading::hears(std::string_view text) {
         return took(what, *data);
     }
     if (*kind == "error" && what == Asked::wait)
-        if (const auto why = root.find("code"); why != root.end() && *why == std::string_view(spec::error_code::timeout)) late_ = true;
+        if (const auto why = root.find("code"); why != root.end() && why->is_string() && why->get_ref<const std::string&>() == spec::error_code::timeout) late_ = true;
     if (*kind != "result") return {};
     const auto code = root.find("exitCode");
     const bool done = code != root.end() && code->is_number_integer() && code->get<std::int64_t>() == 0;
