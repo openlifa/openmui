@@ -98,6 +98,11 @@ std::uint64_t key_of(std::string_view id) noexcept {
     return k == 0 ? 1 : k;
 }
 
+std::int32_t custom_number(std::string_view name) noexcept {
+    const std::uint64_t hash = fnv1a(name);
+    return static_cast<std::int32_t>((hash ^ hash >> 32) & 0x7fffffff);
+}
+
 std::string_view action_for(const SemanticNode& node, Action asked) noexcept {
     for (const spec::ActionInfo& one : spec::actions)
         if (asked != Action::custom && asks(one.accesskit, asked) && node.action(one.name)) return one.name;
@@ -142,7 +147,8 @@ std::optional<Act> act_of(const SemanticNode& node, const Request& request) {
     std::string name(action_for(node, request.action));
     if (request.action == Action::custom) {
         const Node told = describe(node);
-        if (request.custom >= 0 && static_cast<std::size_t>(request.custom) < told.custom.size()) name = told.custom[static_cast<std::size_t>(request.custom)];
+        const auto chosen = std::ranges::find(told.custom, request.custom, custom_number);
+        if (chosen != told.custom.end()) name = *chosen;
     }
     if (request.action == Action::scroll_to_point) name = "scroll_to";  // the same place, asked for otherwise
     const ActionDesc* offered = name.empty() ? nullptr : node.action(name);

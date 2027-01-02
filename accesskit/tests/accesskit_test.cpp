@@ -74,6 +74,22 @@ Request asks(const View& view, std::string_view label, Action action) {
     return request;
 }
 
+// Every node of the window is in it once, beneath its root, and so is what has the focus; or it is the window alone.
+bool one_tree(const View& view) {
+    if (view.size() == 0) return view.root() == 0 && view.focus() == 0;
+    std::set<std::uint64_t>    seen{view.root()};
+    std::vector<std::uint64_t> open{view.root()};
+    while (!open.empty()) {
+        const Node* at = view.node(open.back());
+        open.pop_back();
+        if (!at) return false;
+        for (const auto child : at->children)
+            if (seen.insert(child).second) open.push_back(child);
+            else return false;
+    }
+    return seen.size() == view.size() && seen.contains(view.focus());
+}
+
 // A window with a heading, a button that deletes, a switch and a slider.
 void fill(Program& program) {
     program.add(node("app", Role::application, "Notes", {"app/title", "app/delete", "app/wake", "app/loud"}));
@@ -142,7 +158,7 @@ int main() {
         louder.number = 0.75;
         expect(view.asks(louder, Effect::reversible).has_value());
         auto custom = asks(view, "Wake me", Action::custom);
-        custom.custom = 0;
+        custom.custom = custom_number("sign");
         expect(!view.asks(custom, Effect::external).has_value()) << "the person's alone";
         expect(!view.asks(asks(view, "Today", Action::click), Effect::external).has_value()) << "a heading does nothing";
         Request nobody;
@@ -192,6 +208,80 @@ int main() {
         expect(refused(many, {.nodes = 10}).contains("more than 10 nodes"));
     };
 
+    "a window of which the tree is none any more is a window alone"_test = [] {
+        Reading reading;
+        Program program{.reading = reading};
+        program.add(node("app", Role::application, "x", {"a", "b", "c"}));
+        for (const char* id : {"a", "b", "c"}) program.add(node(id, Role::text, id));
+        View view{reading, "app", "Notes"};
+        expect(program.answers().has_value() && view.refresh().has_value() && view.size() == 4u);
+        (void)text_of(view.changed());
+        expect(program.changed({.updated = {node("b", Role::group, "b", {"a"})}}).has_value());
+        expect(!view.refresh().has_value() && view.size() == 0u && view.has_changed() && one_tree(view));
+        const auto alone = text_of(view.changed());
+        expect(alone.contains("Notes") && count(alone, "role") == 1u && !view.has_changed()) << alone;
+        expect(!view.refresh().has_value() && count(text_of(view.whole()), "role") == 1u) << "and it stays one";
+        expect(!view.asks(asks(view, "a", Action::focus), Effect::external).has_value());
+    };
+
+    "an answer in several records counts when all of it has come"_test = [] {
+        Reading reading;
+        (void)reading.says();
+        View view{reading, "", "Notes"};
+        const auto hears = [&](std::string_view line) { return reading.hears(line).has_value(); };
+        expect(hears(R"({"kind":"data","data":{"nodes":[{"id":"app/b","role":"button","name":"the button"}]},"re":1})") && !reading.known());
+        view.rename("Notes — today");
+        expect(view.refresh().has_value() && view.size() == 0u && view.has_changed()) << "nothing of it is known yet but its name";
+        expect(text_of(view.changed()).contains("today") && !view.has_changed());
+        expect(hears(R"({"kind":"data","data":{"nodes":[{"id":"app","role":"application","name":"all","children":["app/b"]}]},"re":1})"));
+        expect(hears(R"({"kind":"result","exitCode":0,"re":1})") && reading.known() && view.refresh().has_value() && view.size() == 2u);
+        // The root becomes a child: the tree's own is the one it is in.
+        (void)reading.says();
+        expect(hears(R"({"kind":"result","exitCode":0,"re":2})") && reading.says().has_value());
+        expect(hears(R"({"kind":"data","data":{"added":[{"id":"shell","role":"window","children":["app"]}]},"re":3})"));
+        expect(view.refresh().has_value() && view.size() == 2u) << "more may come";
+        expect(hears(R"({"kind":"result","exitCode":0,"re":3})") && view.refresh().has_value() && view.size() == 3u && one_tree(view));
+    };
+
+    "a late choice is what was chosen, or nothing"_test = [] {
+        Reading reading;
+        Program program{.reading = reading};
+        const auto with = [](std::vector<std::string> names) {
+            auto one = node("app", Role::application, "x");
+            for (auto& name : names) one.actions.push_back({.name = name, .effect = Effect::irreversible, .verb = {}, .answer = "yes", .args = {}, .person = false});
+            return one;
+        };
+        program.add(with({"archive", "delete"}));
+        View view{reading, "app"};
+        expect(program.answers().has_value() && view.refresh().has_value());
+        Request request;
+        request.target = view.root(), request.action = Action::custom, request.custom = custom_number("archive");
+        expect(program.changed({.updated = {with({"delete"})}}).has_value());
+        expect(!view.asks(request, Effect::external).has_value()) << "it is not offered any more";
+        expect(program.answers().has_value() && program.acts.empty());
+    };
+
+    "what one program keeps here has a bound"_test = [] {
+        const auto kept = [](int nodes, std::size_t texts, Limits limits) {
+            Reading reading{limits};
+            (void)reading.says();
+            std::string many;
+            for (std::size_t i = 0; i < texts; ++i) many += std::format("{}\"{}\"", i ? "," : "", std::string(1000, 'x'));
+            int taken = 0;
+            while (taken < nodes && reading.hears(std::format(R"({{"kind":"data","data":{{"nodes":[{{"id":"n{}","role":"button","properties":{{"a.b":[{}]}}}}]}},"re":1}})", taken, many))) ++taken;
+            return taken;
+        };
+        expect(kept(60, 100, {}) == 60) << "a large tree is one";
+        expect(kept(60, 100, {.kept = 1 << 20}) < 12) << "ten such nodes are a mebibyte";
+        expect(kept(1, 2000, {.kept = 1 << 20}) == 0) << "and so is one line, while it is read";
+        // The same node told again keeps no more than once.
+        Reading reading{{.kept = 1 << 20}};
+        (void)reading.says();
+        bool all = true;
+        for (int i = 0; i < 1000; ++i) all = all && reading.hears(std::format(R"({{"kind":"data","data":{{"nodes":[{{"id":"n","role":"button","name":"{}"}}]}},"re":1}})", std::string(10'000, 'x')));
+        expect(all);
+    };
+
     "a line that is no answer ends the conversation"_test = [] {
         const auto heard = [](std::string_view line, Limits limits = {}) {
             Reading reading{limits};
@@ -223,7 +313,8 @@ int main() {
 
     "whatever comes, what AccessKit is told is one tree"_test = [] {
         std::mt19937 random(11);
-        int trees = 0;
+        int  trees = 0;
+        bool whole = true;
         for (int turn = 0; turn < 3000; ++turn) {
             Reading reading;
             Program program{.reading = reading};
@@ -239,13 +330,15 @@ int main() {
             View view{reading, "app"};
             if (!program.answers()) continue;
             for (int step = 0; step < 4; ++step) {
-                if (view.refresh()) ++trees, (void)text_of(view.whole()), (void)text_of(view.changed());
+                if (view.refresh()) ++trees;
+                whole = whole && one_tree(view);
+                (void)text_of(view.whole()), (void)text_of(view.changed());  // after a refusal too: an adapter asks when it likes
                 SemanticDelta delta;
                 for (int i = int(random() % 3); i > 0; --i) delta.updated.push_back(some());
                 if (random() % 3 == 0) delta.removed.push_back(std::format("n{}", random() % n));
                 if (!program.changed(delta)) break;
             }
         }
-        expect(trees > 1000_i) << trees;
+        expect(whole && trees > 1000) << trees;
     };
 }

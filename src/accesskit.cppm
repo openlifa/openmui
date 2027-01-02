@@ -96,7 +96,7 @@ struct Node {
          modal = false, multiselectable = false, visited = false;
     std::uint32_t              actions = 0;       // bits of Action
     // The node's actions AccessKit has no name for (dismiss, a second of
-    // activate / toggle / select): custom actions, their id the index.
+    // activate / toggle / select): custom actions, told by `custom_number`.
     std::vector<std::string>   custom;
     // Logical pixels, in the node's own coordinates: where it is in its parent's is `origin` (AccessKit: its transform),
     // so a move is one node told — a row its list scrolled, not the row and every part of it. A scroll container's
@@ -120,6 +120,10 @@ struct Node {
     friend bool operator==(const Node&, const Node&) = default;
 };
 
+// The number AccessKit knows a custom action by. It is the name's and not its place in a list: what a person chose is
+// that action or none, whatever the node offers by then.
+[[nodiscard]] std::int32_t custom_number(std::string_view name) noexcept;
+
 // The 64-bit key of a node id (never 0).
 [[nodiscard]] std::uint64_t key_of(std::string_view id) noexcept;
 // What a semantic node is to assistive technology (its children's keys from
@@ -133,7 +137,7 @@ struct Node {
 struct Request {
     std::uint64_t              target = 0;
     Action                     action = Action::click;
-    std::int32_t               custom = -1;   // for Action::custom
+    std::int32_t               custom = -1;   // for Action::custom: the action's `custom_number`
     std::optional<std::string> text;          // set_value, replace_selected_text
     std::optional<double>      number;        // set_value
     std::optional<Point>       point;         // set_scroll_offset, scroll_to_point (logical pixels)
@@ -144,7 +148,7 @@ struct Request {
 // What a request asks of a node, in the tree's own words: one of its actions, its arguments, what it does, and the answer that
 // confirms it.
 struct Act {
-    std::string_view name;
+    std::string      name;
     Value            args;
     Effect           effect = Effect::reversible;
     std::string      answer;

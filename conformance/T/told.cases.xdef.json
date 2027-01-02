@@ -103,14 +103,14 @@
       "node": {"id": "a/city/rome", "role": "option", "name": "Rome", "actions": [{"name": "select", "effect": "reversible"}, {"name": "deselect", "effect": "reversible"}]},
       "aria": {"aria-label": "Rome", "aria-selected": "false", "role": "option"},
       "accesskit": {"role": "ListBoxOption", "label": "Rome", "selected": false, "actions": ["Click", "CustomAction"], "custom": ["deselect"]},
-      "asked": [{"by": "Click", "does": "select"}, {"by": "CustomAction", "custom": 0, "does": "deselect"}, {"by": "CustomAction", "custom": 1, "does": null}]
+      "asked": [{"by": "Click", "does": "select"}, {"by": "CustomAction", "custom": "deselect", "does": "deselect"}, {"by": "CustomAction", "custom": "archive", "does": null}]
     },
     {
       "case": "a row says whether it is chosen where it can be",
       "node": {"id": "a/files/b", "role": "row", "name": "b.txt", "actions": [{"name": "activate", "effect": "reversible"}, {"name": "toggle", "effect": "reversible"}, {"name": "select", "effect": "reversible"}]},
       "aria": {"aria-label": "b.txt", "aria-selected": "false", "role": "row"},
       "accesskit": {"role": "Row", "label": "b.txt", "selected": false, "actions": ["Click", "CustomAction"], "custom": ["toggle", "select"]},
-      "asked": [{"by": "Click", "does": "activate"}, {"by": "CustomAction", "custom": 1, "does": "select"}]
+      "asked": [{"by": "Click", "does": "activate"}, {"by": "CustomAction", "custom": "select", "does": "select"}]
     },
     {
       "case": "and not where it cannot",
@@ -161,7 +161,7 @@
       "node": {"id": "a/sure", "role": "alert_dialog", "name": "Delete it?", "state": ["modal"], "actions": [{"name": "dismiss", "effect": "reversible"}]},
       "aria": {"aria-label": "Delete it?", "aria-modal": "true", "role": "alertdialog"},
       "accesskit": {"role": "AlertDialog", "label": "Delete it?", "modal": true, "live": "assertive", "actions": ["CustomAction"], "custom": ["dismiss"]},
-      "asked": [{"by": "CustomAction", "custom": 0, "does": "dismiss"}]
+      "asked": [{"by": "CustomAction", "custom": "dismiss", "does": "dismiss"}]
     },
     {
       "case": "a divider that moves",
@@ -187,7 +187,7 @@
       "node": {"id": "a/b", "role": "button", "name": "Go", "state": ["focused", "hovered", "pressed", "animating", "default", "offscreen"], "actions": [{"name": "move_to", "effect": "reversible", "args": {"x": "f64", "y": "f64"}}, {"name": "open_menu", "effect": "reversible"}, {"name": "polish", "effect": "reversible"}]},
       "aria": {"aria-label": "Go", "role": "button"},
       "accesskit": {"role": "Button", "label": "Go", "actions": ["CustomAction", "ShowContextMenu"], "custom": ["polish"]},
-      "asked": [{"by": "ShowContextMenu", "does": "open_menu"}, {"by": "CustomAction", "custom": 0, "does": "polish"}]
+      "asked": [{"by": "ShowContextMenu", "does": "open_menu"}, {"by": "CustomAction", "custom": "polish", "does": "polish"}]
     },
     {
       "case": "a switch has no value",

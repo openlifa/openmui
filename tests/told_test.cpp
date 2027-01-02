@@ -66,7 +66,7 @@ Json written(const kit::Node& node) {
 kit::Request request_of(const Json& asked) {
     kit::Request request;
     request.action = static_cast<kit::Action>(std::ranges::find(kit::action_names, asked.at("by").get<std::string>()) - kit::action_names.begin());
-    if (asked.contains("custom")) request.custom = asked["custom"].get<std::int32_t>();
+    if (asked.contains("custom")) request.custom = kit::custom_number(asked["custom"].get<std::string>());
     if (asked.contains("number")) request.number = asked["number"].get<double>();
     if (asked.contains("text")) request.text = asked["text"].get<std::string>();
     if (asked.contains("point")) request.point = spec::Point{asked["point"][0].get<float>(), asked["point"][1].get<float>()};
@@ -128,7 +128,7 @@ int main() {
             expect(told.actions != 0u) << info.name;
             for (std::size_t index = 0; index < kit::action_count; ++index) {
                 kit::Request request;
-                request.action = static_cast<kit::Action>(index), request.custom = 0, request.number = 1, request.text = "x", request.point = spec::Point{1, 2};
+                request.action = static_cast<kit::Action>(index), request.custom = kit::custom_number(info.name), request.number = 1, request.text = "x", request.point = spec::Point{1, 2};
                 const auto act = kit::act_of(node, request);
                 // A scroll to a point is the same as to an offset, and is not told of apart.
                 if (request.action == kit::Action::scroll_to_point && info.name == "scroll_to") expect(act.has_value());
@@ -136,6 +136,20 @@ int main() {
                 if (act) expect(act->name == info.name && act->effect == info.effect && act->answer == "yes") << info.name;
             }
         }
+    };
+
+    "what was chosen is done, or nothing is"_test = [] {
+        spec::SemanticNode node;
+        node.id = "a/b", node.role = spec::Role::row, node.name = "b";
+        for (const char* name : {"activate", "archive", "delete"}) node.actions.push_back({.name = name, .effect = spec::Effect::reversible, .verb = {}, .answer = {}, .args = {}, .person = false});
+        kit::Request request;
+        request.action = kit::Action::custom, request.custom = kit::custom_number("archive");
+        expect(kit::act_of(node, request).value_or(kit::Act{}).name == "archive");
+        node.actions.erase(node.actions.begin() + 1);
+        expect(!kit::act_of(node, request).has_value()) << "it is not offered any more, and what stands in its place is not meant";
+        request.custom = kit::custom_number("activate");
+        expect(!kit::act_of(node, request).has_value()) << "a click is how that one is asked for";
+        expect(kit::key_of("") != 0u && kit::key_of("a/b") != kit::key_of("a/c"));
     };
 
     "every state and property has a word in each translation, or says why not"_test = [] {

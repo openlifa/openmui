@@ -166,9 +166,9 @@ accesskit_node* make(const Node& d, float scale, bool root) {
     for (std::size_t a = 0; a < action_count; ++a)
         if (a != static_cast<std::size_t>(Action::custom) && d.has(static_cast<Action>(a)))
             accesskit_node_add_action(n, static_cast<accesskit_action>(a));
-    for (std::size_t i = 0; i < d.custom.size(); ++i) {
-        accesskit_custom_action* c = accesskit_custom_action_new(static_cast<std::int32_t>(i));
-        const std::string said = spoken(d.custom[i]);
+    for (const std::string& name : d.custom) {
+        accesskit_custom_action* c = accesskit_custom_action_new(custom_number(name));
+        const std::string said = spoken(name);
         accesskit_custom_action_set_description_with_length(c, said.data(), said.size());
         accesskit_node_push_custom_action(n, c);
     }

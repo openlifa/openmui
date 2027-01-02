@@ -259,7 +259,7 @@ and typed arguments.
   code 0, by a `data` record stating its `outcome` (`run`, `needs-answer`,
   `refused` or `fails`), its `effect`, the `answer` or the `error`, and where
   the implementation can tell cheaply whether it could be undone (`undoable`)
-  and the node's `value` before and after. A dry run MUST change nothing: no
+  and the node's `value` (or `checked`, where its role tells it) before and after. A dry run MUST change nothing: no
   state, no history, no journal entry, no event.
 - **S-14** A person's direct operation wins. While a person is operating a
   node directly — holding it with the pointer (pressed, dragged), or typing
