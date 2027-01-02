@@ -12,6 +12,6 @@
 // What comes from a program is not to be trusted: it has bounds, and what is told AccessKit is always one tree.
 export module openmui.accesskit;
 
-export import :node;
+export import openmui.spec;
 export import :update;
 export import :reading;

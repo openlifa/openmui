@@ -1,14 +1,18 @@
-// openmui.accesskit:node --- what a node of the semantic tree is to assistive technology, in the words of AccessKit's model, and
-// what an assistive technology's request means on it. No platform and no connection is known here.
+// openmui.spec:accesskit — what a node is in AccessKit's model of one, and what a screen reader's request means on it (S-19,
+// S-20). These are values: AccessKit itself is not needed for them, and the package `openlifa.openmui-accesskit` makes its
+// structures of them.
 //
 // What a node tells is the specification's `told`; the words for it — roles, states, properties, actions — are the registry's
 // `accesskit` columns. Here is what each of those words is of AccessKit's, and a word that is none does not compile.
 //
 // A node keeps its id as a 64-bit key (FNV-1a of the path), so that it is the same node from one update to the next.
-export module openmui.accesskit:node;
+export module openmui.spec:accesskit;
 
 import std;
-export import openmui.spec;
+import :registry;
+import :geometry;
+import :value;
+import :node;
 
 export namespace omui::accesskit {
 

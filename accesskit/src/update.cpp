@@ -1,4 +1,4 @@
-// The words of openmui.accesskit:node as AccessKit's own structures.
+// The values of openmui.spec:accesskit as AccessKit's own structures.
 module openmui.accesskit;
 
 import std;

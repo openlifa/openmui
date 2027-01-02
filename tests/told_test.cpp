@@ -1,4 +1,4 @@
-// What a node tells, and its words in HTML: the cases of conformance/T that are for this translation, and the rules they rest on.
+// What a node tells, in HTML and in AccessKit's model: the cases of conformance/T, and the rules they rest on.
 import std;
 import openmui.spec;
 import nlohmann.json;
@@ -8,6 +8,7 @@ using namespace boost::ut::literals;
 using boost::ut::expect;
 using boost::ut::fatal;
 namespace spec = omui::spec;
+namespace kit = omui::accesskit;
 using Json = nlohmann::json;
 
 namespace {
@@ -37,6 +38,42 @@ Json cases() {
     return Json::array();
 }
 
+// A node by AccessKit's names for what it holds; written out here, and not by the table that is tested.
+Json written(const kit::Node& node) {
+    Json out{{"role", node.role}};
+    const auto text = [&](const char* name, const std::string& value) { if (!value.empty()) out[name] = value; };
+    const auto given = [&](const char* name, const auto& value) { if (value) out[name] = *value; };
+    const auto flag = [&](const char* name, bool value) { if (value) out[name] = true; };
+    text("label", node.label), text("description", node.description), text("value", node.value), text("url", node.url);
+    given("numeric_value", node.number), given("min_numeric_value", node.min), given("max_numeric_value", node.max), given("numeric_value_step", node.step);
+    given("scroll_x", node.scroll_x), given("scroll_y", node.scroll_y), given("scroll_x_max", node.scroll_x_max), given("scroll_y_max", node.scroll_y_max);
+    given("level", node.level), given("row_count", node.rows), given("selected", node.selected), given("expanded", node.expanded);
+    if (node.toggled == kit::Toggled::mixed) out["toggled"] = "mixed";
+    else if (node.toggled != kit::Toggled::none) out["toggled"] = node.toggled == kit::Toggled::on;
+    if (node.sorted != kit::Sorted::none) out["sort_direction"] = node.sorted == kit::Sorted::ascending ? "ascending" : "descending";
+    if (node.live != kit::Live::off) out["live"] = node.live == kit::Live::polite ? "polite" : "assertive";
+    flag("disabled", node.disabled), flag("read_only", node.readonly), flag("required", node.required), flag("invalid", node.invalid), flag("busy", node.busy);
+    flag("hidden", node.hidden), flag("modal", node.modal), flag("multiselectable", node.multiselectable), flag("visited", node.visited);
+    std::vector<std::string_view> actions;
+    for (std::size_t index = 0; index < kit::action_count; ++index)
+        if (node.has(static_cast<kit::Action>(index))) actions.push_back(kit::action_names[index]);
+    std::ranges::sort(actions);
+    if (!actions.empty()) out["actions"] = actions;
+    if (!node.custom.empty()) out["custom"] = node.custom;
+    return out;
+}
+
+kit::Request request_of(const Json& asked) {
+    kit::Request request;
+    request.action = static_cast<kit::Action>(std::ranges::find(kit::action_names, asked.at("by").get<std::string>()) - kit::action_names.begin());
+    if (asked.contains("custom")) request.custom = asked["custom"].get<std::int32_t>();
+    if (asked.contains("number")) request.number = asked["number"].get<double>();
+    if (asked.contains("text")) request.text = asked["text"].get<std::string>();
+    if (asked.contains("point")) request.point = spec::Point{asked["point"][0].get<float>(), asked["point"][1].get<float>()};
+    request.page = asked.value("page", false);
+    return request;
+}
+
 }  // namespace
 
 int main() {
@@ -57,6 +94,47 @@ int main() {
             Json said = Json::object();
             for (const auto& [key, value] : spec::aria_attributes(*node)) said[key] = value;
             expect(said == one.at("aria")) << name << ':' << said.dump() << "is not" << one.at("aria").dump();
+        }
+    };
+
+    "the cases of conformance/T, in AccessKit's model"_test = [] {
+        const Json all = cases();
+        expect(fatal(all.size() > 30u)) << "the cases are read";
+        for (const Json& one : all) {
+            if (one.contains("refused")) continue;
+            const auto name = one.at("case").get<std::string>();
+            const auto node = spec::node_from_value(value_of(one.at("node")));
+            expect(fatal(node.has_value())) << name;
+            const Json said = written(kit::describe(*node));
+            expect(said == one.at("accesskit")) << name << ':' << said.dump() << "is not" << one.at("accesskit").dump();
+            for (const Json& asked : one.value("asked", Json::array())) {
+                const auto act = kit::act_of(*node, request_of(asked));
+                expect((act ? Json(act->name) : Json()) == asked.at("does")) << name << asked.dump();
+                if (act && asked.contains("args")) expect(Json::parse(act->args.json()) == asked["args"]) << name << ':' << act->args.json();
+            }
+        }
+    };
+
+    "what a node offers is what comes back"_test = [] {
+        for (const auto& info : spec::actions) {
+            spec::SemanticNode node;
+            node.id = "a/b", node.role = spec::Role::generic, node.name = "b";
+            node.actions.push_back({.name = std::string(info.name), .effect = info.effect, .verb = {}, .answer = "yes", .args = {}, .person = false});
+            const kit::Node told = kit::describe(node);
+            if (info.name == "set_selection") {
+                expect(told.actions == 0u) << "a text's runs are the host's";
+                continue;
+            }
+            expect(told.actions != 0u) << info.name;
+            for (std::size_t index = 0; index < kit::action_count; ++index) {
+                kit::Request request;
+                request.action = static_cast<kit::Action>(index), request.custom = 0, request.number = 1, request.text = "x", request.point = spec::Point{1, 2};
+                const auto act = kit::act_of(node, request);
+                // A scroll to a point is the same as to an offset, and is not told of apart.
+                if (request.action == kit::Action::scroll_to_point && info.name == "scroll_to") expect(act.has_value());
+                else expect(act.has_value() == told.has(request.action)) << info.name << kit::action_names[index];
+                if (act) expect(act->name == info.name && act->effect == info.effect && act->answer == "yes") << info.name;
+            }
         }
     };
 

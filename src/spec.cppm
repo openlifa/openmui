@@ -15,6 +15,7 @@
 //   :value     the value model of every boundary
 //   :node      the semantic node, clause checks, wire form, deltas
 //   :told      what a node tells who reads it, and its words in HTML
+//   :accesskit a node in AccessKit's model, and what is asked of it there
 //   :envelope  records, exit and error codes, actors
 //   :binding_api, :define_api  the scripts' declarations (stubs/openmui.d.ts,
 //              stubs/define.d.ts) as text                      (generated)
@@ -29,6 +30,7 @@ export import :id;
 export import :value;
 export import :node;
 export import :told;
+export import :accesskit;
 export import :envelope;
 export import :binding_api;
 export import :define_api;

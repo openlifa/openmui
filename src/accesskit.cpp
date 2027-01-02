@@ -1,7 +1,6 @@
-module openmui.accesskit;
+module openmui.spec;
 
 import std;
-import openmui.spec;
 
 namespace omui::accesskit {
 namespace {

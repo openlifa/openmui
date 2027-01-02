@@ -4,7 +4,7 @@ export module openmui.accesskit:update;
 
 import std;
 import mcpplibs.mwrap.accesskit;
-import :node;
+import openmui.spec;
 
 export namespace omui::accesskit {
 

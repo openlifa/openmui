@@ -3,7 +3,7 @@ export module openmui.accesskit:reading;
 
 import std;
 import mcpplibs.mwrap.accesskit;
-import :node;
+import openmui.spec;
 
 export namespace omui::accesskit {
 
