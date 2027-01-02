@@ -1,0 +1,223 @@
+{
+  "$format": "openmui/told@1",
+  "doc": "What a node tells, and how it is said in HTML and to AccessKit (S-16, S-18, S-19). README.md says what each key is.",
+  "case": [
+    {
+      "case": "a button that is disabled",
+      "node": {"id": "a/save", "role": "button", "name": "Save", "description": "Nothing has changed", "state": ["disabled", "focusable"], "actions": [{"name": "activate", "effect": "reversible"}, {"name": "focus", "effect": "read"}]},
+      "aria": {"aria-description": "Nothing has changed", "aria-disabled": "true", "aria-label": "Save", "role": "button", "tabindex": "-1"},
+      "accesskit": {"role": "Button", "label": "Save", "description": "Nothing has changed", "disabled": true, "actions": ["Click", "Focus"]},
+      "asked": [{"by": "Click", "does": "activate"}, {"by": "Focus", "does": "focus"}, {"by": "SetValue", "text": "x", "does": null}]
+    },
+    {
+      "case": "a switch that is off says so",
+      "node": {"id": "a/wake", "role": "switch", "name": "Wake me", "actions": [{"name": "toggle", "effect": "reversible"}]},
+      "aria": {"aria-checked": "false", "aria-label": "Wake me", "role": "switch"},
+      "accesskit": {"role": "Switch", "label": "Wake me", "toggled": false, "actions": ["Click"]},
+      "asked": [{"by": "Click", "does": "toggle"}]
+    },
+    {
+      "case": "a switch that is on",
+      "node": {"id": "a/wake", "role": "switch", "name": "Wake me", "state": ["checked"]},
+      "aria": {"aria-checked": "true", "aria-label": "Wake me", "role": "switch"},
+      "accesskit": {"role": "Switch", "label": "Wake me", "toggled": true}
+    },
+    {
+      "case": "a checkbox that is neither",
+      "node": {"id": "a/all", "role": "checkbox", "name": "All of them", "state": ["mixed"]},
+      "aria": {"aria-checked": "mixed", "aria-label": "All of them", "role": "checkbox"},
+      "accesskit": {"role": "CheckBox", "label": "All of them", "toggled": "mixed"}
+    },
+    {
+      "case": "a button that stays pressed: HTML has another word for it",
+      "node": {"id": "a/bold", "role": "toggle_button", "name": "Bold", "state": ["checked"]},
+      "aria": {"aria-label": "Bold", "aria-pressed": "true", "role": "button"},
+      "accesskit": {"role": "Button", "label": "Bold", "toggled": true}
+    },
+    {
+      "case": "a slider: its value a number, its range its own",
+      "node": {"id": "a/loud", "role": "slider", "name": "Loudness", "value": 30, "properties": {"min": 0, "max": 80, "step": 0.5, "says": "30 of 80"}, "actions": [{"name": "increment", "effect": "reversible"}, {"name": "decrement", "effect": "reversible"}, {"name": "set_value", "effect": "reversible", "args": {"value": "f64"}}]},
+      "aria": {"aria-label": "Loudness", "aria-valuemax": "80", "aria-valuemin": "0", "aria-valuenow": "30", "aria-valuetext": "30 of 80", "role": "slider"},
+      "accesskit": {"role": "Slider", "label": "Loudness", "numeric_value": 30, "min_numeric_value": 0, "max_numeric_value": 80, "numeric_value_step": 0.5, "value": "30 of 80", "actions": ["Decrement", "Increment", "SetValue"]},
+      "asked": [{"by": "Increment", "does": "increment"}, {"by": "Decrement", "does": "decrement"}, {"by": "SetValue", "number": 45, "does": "set_value", "args": {"value": 45}}]
+    },
+    {
+      "case": "progress is from 0 to 1 where it does not say",
+      "node": {"id": "a/copy", "role": "progress", "name": "Copying", "value": 0.25},
+      "aria": {"aria-label": "Copying", "aria-valuemax": "1", "aria-valuemin": "0", "aria-valuenow": "0.25", "role": "progressbar"},
+      "accesskit": {"role": "ProgressIndicator", "label": "Copying", "numeric_value": 0.25, "min_numeric_value": 0, "max_numeric_value": 1}
+    },
+    {
+      "case": "progress that is not known has no number",
+      "node": {"id": "a/wait", "role": "progress", "name": "Waiting", "state": ["busy"]},
+      "aria": {"aria-busy": "true", "aria-label": "Waiting", "role": "progressbar"},
+      "accesskit": {"role": "ProgressIndicator", "label": "Waiting", "busy": true}
+    },
+    {
+      "case": "a heading and its level",
+      "node": {"id": "a/title", "role": "heading", "name": "Today", "properties": {"level": 2, "anchor": "today"}},
+      "aria": {"aria-label": "Today", "aria-level": "2", "role": "heading"},
+      "accesskit": {"role": "Heading", "label": "Today", "level": 2}
+    },
+    {
+      "case": "a paragraph has the name of its text",
+      "node": {"id": "a/p", "role": "paragraph", "name": "Nothing today."},
+      "aria": {"role": "paragraph"},
+      "accesskit": {"role": "Paragraph", "label": "Nothing today."}
+    },
+    {
+      "case": "a text",
+      "node": {"id": "a/t", "role": "text", "name": "Nothing today."},
+      "aria": {"role": "none"},
+      "accesskit": {"role": "Label", "value": "Nothing today."}
+    },
+    {
+      "case": "a link, and where it leads",
+      "node": {"id": "a/more", "role": "link", "name": "More", "properties": {"href": "https://example.com/more", "title": "All of it"}, "state": ["visited"], "actions": [{"name": "activate", "effect": "external", "answer": "yes"}]},
+      "aria": {"aria-label": "More", "role": "link"},
+      "accesskit": {"role": "Link", "label": "More", "url": "https://example.com/more", "visited": true, "actions": ["Click"]},
+      "asked": [{"by": "Click", "does": "activate"}]
+    },
+    {
+      "case": "a field of text: its value is its text",
+      "node": {"id": "a/name", "role": "text_box", "name": "Name", "value": "Ada", "state": ["focusable", "editable", "required", "invalid"], "actions": [{"name": "set_value", "effect": "reversible", "args": {"value": "string"}}, {"name": "replace_selection", "effect": "reversible", "args": {"text": "string"}}, {"name": "set_selection", "effect": "read", "args": {"anchor": "i64", "focus": "i64"}}]},
+      "aria": {"aria-invalid": "true", "aria-label": "Name", "aria-required": "true", "role": "textbox", "tabindex": "-1"},
+      "accesskit": {"role": "TextInput", "label": "Name", "value": "Ada", "required": true, "invalid": true, "actions": ["Focus", "ReplaceSelectedText", "SetValue"]},
+      "asked": [{"by": "SetValue", "text": "Grace", "does": "set_value", "args": {"value": "Grace"}}, {"by": "ReplaceSelectedText", "text": "G", "does": "replace_selection", "args": {"text": "G"}}, {"by": "SetTextSelection", "does": null}]
+    },
+    {
+      "case": "a field of several lines that only reads",
+      "node": {"id": "a/log", "role": "text_box", "name": "Output", "value": "done", "state": ["multiline", "readonly"]},
+      "aria": {"aria-label": "Output", "aria-multiline": "true", "aria-readonly": "true", "role": "textbox"},
+      "accesskit": {"role": "TextInput", "label": "Output", "value": "done", "read_only": true}
+    },
+    {
+      "case": "a choice that is closed, and what it can be",
+      "node": {"id": "a/city", "role": "combo_box", "name": "City", "value": "paris", "properties": {"options": ["paris", "rome"]}, "state": ["collapsible"], "actions": [{"name": "expand", "effect": "reversible"}]},
+      "aria": {"aria-expanded": "false", "aria-label": "City", "role": "combobox"},
+      "accesskit": {"role": "ComboBox", "label": "City", "value": "paris", "expanded": false, "actions": ["Expand"]},
+      "asked": [{"by": "Expand", "does": "expand"}]
+    },
+    {
+      "case": "an option that is not chosen says so",
+      "node": {"id": "a/city/rome", "role": "option", "name": "Rome", "actions": [{"name": "select", "effect": "reversible"}, {"name": "deselect", "effect": "reversible"}]},
+      "aria": {"aria-label": "Rome", "aria-selected": "false", "role": "option"},
+      "accesskit": {"role": "ListBoxOption", "label": "Rome", "selected": false, "actions": ["Click", "CustomAction"], "custom": ["deselect"]},
+      "asked": [{"by": "Click", "does": "select"}, {"by": "CustomAction", "custom": 0, "does": "deselect"}, {"by": "CustomAction", "custom": 1, "does": null}]
+    },
+    {
+      "case": "a row says whether it is chosen where it can be",
+      "node": {"id": "a/files/b", "role": "row", "name": "b.txt", "actions": [{"name": "activate", "effect": "reversible"}, {"name": "toggle", "effect": "reversible"}, {"name": "select", "effect": "reversible"}]},
+      "aria": {"aria-label": "b.txt", "aria-selected": "false", "role": "row"},
+      "accesskit": {"role": "Row", "label": "b.txt", "selected": false, "actions": ["Click", "CustomAction"], "custom": ["toggle", "select"]},
+      "asked": [{"by": "Click", "does": "activate"}, {"by": "CustomAction", "custom": 1, "does": "select"}]
+    },
+    {
+      "case": "and not where it cannot",
+      "node": {"id": "a/facts/1", "role": "row", "name": "Height"},
+      "aria": {"aria-label": "Height", "role": "row"},
+      "accesskit": {"role": "Row", "label": "Height"}
+    },
+    {
+      "case": "an item of a tree: how deep, how many, open",
+      "node": {"id": "a/tree/src", "role": "tree_item", "name": "src", "properties": {"level": 2, "rows": 7}, "state": ["collapsible", "expanded", "selected"], "actions": [{"name": "activate", "effect": "reversible"}, {"name": "collapse", "effect": "reversible"}]},
+      "aria": {"aria-expanded": "true", "aria-label": "src", "aria-level": "2", "aria-selected": "true", "role": "treeitem"},
+      "accesskit": {"role": "TreeItem", "label": "src", "level": 2, "row_count": 7, "expanded": true, "selected": true, "actions": ["Click", "Collapse"]},
+      "asked": [{"by": "Collapse", "does": "collapse"}, {"by": "Expand", "does": null}]
+    },
+    {
+      "case": "a table of more rows than are told, sorted by a column",
+      "node": {"id": "a/files", "role": "grid", "name": "Files", "properties": {"rows": 1000}, "state": ["multiselectable"]},
+      "aria": {"aria-label": "Files", "aria-multiselectable": "true", "aria-rowcount": "1000", "role": "grid"},
+      "accesskit": {"role": "Grid", "label": "Files", "row_count": 1000, "multiselectable": true}
+    },
+    {
+      "case": "the column it is sorted by",
+      "node": {"id": "a/files/col_name", "role": "column_header", "name": "Name", "properties": {"sort": "descending", "align": "left"}},
+      "aria": {"aria-label": "Name", "aria-sort": "descending", "role": "columnheader"},
+      "accesskit": {"role": "ColumnHeader", "label": "Name", "sort_direction": "descending"}
+    },
+    {
+      "case": "a list ARIA has no count of rows for",
+      "node": {"id": "a/list", "role": "list", "name": "Files", "properties": {"rows": 12, "ordered": true, "start": 3}},
+      "aria": {"aria-label": "Files", "role": "list"},
+      "accesskit": {"role": "List", "label": "Files", "row_count": 12}
+    },
+    {
+      "case": "a view that scrolls: where it is, and how far it goes",
+      "node": {"id": "a/page", "role": "scroll_view", "name": "Page", "properties": {"scroll_x": 0, "scroll_y": 120, "scroll_x_max": 0, "scroll_y_max": 900}, "actions": [{"name": "scroll_to", "effect": "read", "args": {"x": "f64", "y": "f64"}}, {"name": "scroll_by", "effect": "read", "args": {"dx": "f64", "dy": "f64"}}]},
+      "aria": {"role": "none"},
+      "accesskit": {"role": "ScrollView", "label": "Page", "scroll_x": 0, "scroll_y": 120, "scroll_x_max": 0, "scroll_y_max": 900, "actions": ["ScrollDown", "ScrollLeft", "ScrollRight", "ScrollUp", "SetScrollOffset"]},
+      "asked": [{"by": "SetScrollOffset", "point": [0, 300], "does": "scroll_to", "args": {"x": 0, "y": 300}}, {"by": "ScrollDown", "page": true, "does": "scroll_by", "args": {"dx": 0, "dy": "page"}}]
+    },
+    {
+      "case": "news is told when it comes",
+      "node": {"id": "a/news", "role": "status", "name": "Saved", "properties": {"tone": "success"}},
+      "aria": {"aria-label": "Saved", "role": "status"},
+      "accesskit": {"role": "Status", "label": "Saved", "live": "polite"}
+    },
+    {
+      "case": "a question that interrupts",
+      "node": {"id": "a/sure", "role": "alert_dialog", "name": "Delete it?", "state": ["modal"], "actions": [{"name": "dismiss", "effect": "reversible"}]},
+      "aria": {"aria-label": "Delete it?", "aria-modal": "true", "role": "alertdialog"},
+      "accesskit": {"role": "AlertDialog", "label": "Delete it?", "modal": true, "live": "assertive", "actions": ["CustomAction"], "custom": ["dismiss"]},
+      "asked": [{"by": "CustomAction", "custom": 0, "does": "dismiss"}]
+    },
+    {
+      "case": "a divider that moves",
+      "node": {"id": "a/panes/handle", "role": "splitter", "name": "Resize", "value": 40, "properties": {"min": 10, "max": 90}},
+      "aria": {"aria-label": "Resize", "aria-valuemax": "90", "aria-valuemin": "10", "aria-valuenow": "40", "role": "separator"},
+      "accesskit": {"role": "Splitter", "label": "Resize", "numeric_value": 40, "min_numeric_value": 10, "max_numeric_value": 90}
+    },
+    {
+      "case": "a film and its playhead",
+      "node": {"id": "a/film", "role": "timeline", "name": "Film", "value": 3.5, "properties": {"min": 0, "max": 12}, "actions": [{"name": "seek", "effect": "reversible", "args": {"time": "f64"}}]},
+      "aria": {"aria-label": "Film", "aria-valuemax": "12", "aria-valuemin": "0", "aria-valuenow": "3.5", "role": "slider"},
+      "accesskit": {"role": "Slider", "label": "Film", "numeric_value": 3.5, "min_numeric_value": 0, "max_numeric_value": 12, "actions": ["SetValue"]},
+      "asked": [{"by": "SetValue", "number": 5, "does": "seek", "args": {"time": 5}}, {"by": "SetValue", "text": "five", "does": null}]
+    },
+    {
+      "case": "the root does not turn a reader off",
+      "node": {"id": "app", "role": "application", "name": "Notes"},
+      "aria": {},
+      "accesskit": {"role": "Application", "label": "Notes"}
+    },
+    {
+      "case": "what nobody is told",
+      "node": {"id": "a/b", "role": "button", "name": "Go", "state": ["focused", "hovered", "pressed", "animating", "default", "offscreen"], "actions": [{"name": "move_to", "effect": "reversible", "args": {"x": "f64", "y": "f64"}}, {"name": "open_menu", "effect": "reversible"}, {"name": "polish", "effect": "reversible"}]},
+      "aria": {"aria-label": "Go", "role": "button"},
+      "accesskit": {"role": "Button", "label": "Go", "actions": ["CustomAction", "ShowContextMenu"], "custom": ["polish"]},
+      "asked": [{"by": "ShowContextMenu", "does": "open_menu"}, {"by": "CustomAction", "custom": 0, "does": "polish"}]
+    },
+    {
+      "case": "a switch has no value",
+      "node": {"id": "a/wake", "role": "switch", "name": "Wake me", "value": true},
+      "refused": "S-18"
+    },
+    {
+      "case": "a heading has no value",
+      "node": {"id": "a/title", "role": "heading", "name": "Today", "value": 2},
+      "refused": "S-18"
+    },
+    {
+      "case": "the value of a slider is a number",
+      "node": {"id": "a/loud", "role": "slider", "name": "Loudness", "value": {"value": 30, "min": 0, "max": 80}},
+      "refused": "S-18"
+    },
+    {
+      "case": "a property is not in the value too",
+      "node": {"id": "a/files", "role": "grid", "name": "Files", "value": {"rows": 12}},
+      "refused": "S-18"
+    },
+    {
+      "case": "a property is of its type",
+      "node": {"id": "a/loud", "role": "slider", "name": "Loudness", "value": 30, "properties": {"min": "none"}},
+      "refused": "S-16"
+    },
+    {
+      "case": "and of its role",
+      "node": {"id": "a/b", "role": "button", "name": "Go", "properties": {"rows": 3}},
+      "refused": "S-16"
+    }
+  ]
+}

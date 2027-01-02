@@ -1,6 +1,6 @@
 {
   "doc": "extensions — capabilities beyond the Core profile, queried at run time.",
-  "spec": "0.6",
+  "spec": "0.7",
   "extension": [
     {
       "name": "OMUI_EXT_ime",

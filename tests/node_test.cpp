@@ -55,13 +55,12 @@ int main() {
         n.id = "doc/title";
         n.role = spec::Role::heading;
         n.name = "Install";
-        n.value = spec::Value(2);
         n.properties.set("level", spec::Value(2));
         n.properties.set("anchor", spec::Value("install"));
         expect(spec::check(n).empty());
         auto back = spec::node_from_value(spec::to_value(n));
         expect(back.has_value() && *back == n);
-        expect(spec::to_value(n).json() == std::string(R"({"id":"doc/title","role":"heading","name":"Install","value":2,"properties":{"level":2,"anchor":"install"}})"));
+        expect(spec::to_value(n).json() == std::string(R"({"id":"doc/title","role":"heading","name":"Install","properties":{"level":2,"anchor":"install"}})"));
 
         n.properties.set("language", spec::Value("cpp"));  // a block of code's, not a heading's
         auto v = spec::check(n);

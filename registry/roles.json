@@ -1,6 +1,6 @@
 {
-  "doc": "roles — what a semantic node is. The set aligns with ARIA and AccessKit (`aria`, `accesskit` give the mapping a platform accessibility layer uses). `interactive` roles must have a name (S-6) and should have an explicit id. Append-only: the generated enum keeps this order.",
-  "spec": "0.6",
+  "doc": "roles — what a semantic node is. The set aligns with ARIA and AccessKit (`aria`, `accesskit` give the mapping a platform accessibility layer uses). `interactive` roles must have a name (S-6) and should have an explicit id. Append-only: the generated enum keeps this order. `tells`: a state such a node is said to be without, too (not checked, not selected). `number`: its `value` is a number, within `min` and `max`. `live`: a change of it is said by itself, `polite` or `assertive`.",
+  "spec": "0.7",
   "role": [
     {
       "name": "none",
@@ -42,6 +42,7 @@
       "aria": "alertdialog",
       "accesskit": "AlertDialog",
       "interactive": false,
+      "live": "assertive",
       "doc": "A dialog that interrupts to report something urgent."
     },
     {
@@ -84,7 +85,7 @@
       "aria": "heading",
       "accesskit": "Heading",
       "interactive": false,
-      "doc": "A heading; `value` holds the level."
+      "doc": "A heading; its level is the property `level`."
     },
     {
       "name": "paragraph",
@@ -133,6 +134,7 @@
       "aria": "button",
       "accesskit": "Button",
       "interactive": true,
+      "tells": "checked",
       "doc": "A button with an on/off state."
     },
     {
@@ -140,6 +142,7 @@
       "aria": "checkbox",
       "accesskit": "CheckBox",
       "interactive": true,
+      "tells": "checked",
       "doc": "A checkable option."
     },
     {
@@ -147,6 +150,7 @@
       "aria": "radio",
       "accesskit": "RadioButton",
       "interactive": true,
+      "tells": "checked",
       "doc": "One option of a radio group."
     },
     {
@@ -161,6 +165,7 @@
       "aria": "switch",
       "accesskit": "Switch",
       "interactive": true,
+      "tells": "checked",
       "doc": "An on/off switch."
     },
     {
@@ -168,6 +173,7 @@
       "aria": "slider",
       "accesskit": "Slider",
       "interactive": true,
+      "number": true,
       "doc": "Chooses a value in a range by moving a thumb."
     },
     {
@@ -175,6 +181,7 @@
       "aria": "spinbutton",
       "accesskit": "SpinButton",
       "interactive": true,
+      "number": true,
       "doc": "Chooses a value by stepping it."
     },
     {
@@ -182,6 +189,7 @@
       "aria": "progressbar",
       "accesskit": "ProgressIndicator",
       "interactive": false,
+      "number": true,
       "doc": "Shows the progress of a task."
     },
     {
@@ -189,6 +197,7 @@
       "aria": "meter",
       "accesskit": "Meter",
       "interactive": false,
+      "number": true,
       "doc": "Shows a measurement within a known range."
     },
     {
@@ -224,6 +233,7 @@
       "aria": "option",
       "accesskit": "ListBoxOption",
       "interactive": true,
+      "tells": "selected",
       "doc": "An option of a list box or combo box."
     },
     {
@@ -266,6 +276,7 @@
       "aria": "menuitemcheckbox",
       "accesskit": "MenuItemCheckBox",
       "interactive": true,
+      "tells": "checked",
       "doc": "A checkable command of a menu."
     },
     {
@@ -273,6 +284,7 @@
       "aria": "menuitemradio",
       "accesskit": "MenuItemRadio",
       "interactive": true,
+      "tells": "checked",
       "doc": "One of exclusive commands of a menu."
     },
     {
@@ -287,6 +299,7 @@
       "aria": "tab",
       "accesskit": "Tab",
       "interactive": true,
+      "tells": "selected",
       "doc": "A tab; selecting it shows its panel."
     },
     {
@@ -315,6 +328,7 @@
       "aria": "treeitem",
       "accesskit": "TreeItem",
       "interactive": true,
+      "tells": "selected",
       "doc": "An item of a tree."
     },
     {
@@ -371,6 +385,7 @@
       "aria": "scrollbar",
       "accesskit": "ScrollBar",
       "interactive": true,
+      "number": true,
       "doc": "Controls the position of a scroll view."
     },
     {
@@ -406,6 +421,7 @@
       "aria": "status",
       "accesskit": "Status",
       "interactive": false,
+      "live": "polite",
       "doc": "A live region reporting status."
     },
     {
@@ -427,6 +443,7 @@
       "aria": "separator",
       "accesskit": "Splitter",
       "interactive": true,
+      "number": true,
       "doc": "A movable divider between two panes."
     },
     {
@@ -441,6 +458,7 @@
       "aria": "slider",
       "accesskit": "Slider",
       "interactive": true,
+      "number": true,
       "doc": "A time axis with a playhead (openmui-ui-timeline)."
     },
     {
@@ -469,6 +487,7 @@
       "aria": "log",
       "accesskit": "Log",
       "interactive": false,
+      "live": "polite",
       "doc": "A live record of what happened, newest last (the actions another actor took, a chat): its new entries read out politely."
     }
   ]

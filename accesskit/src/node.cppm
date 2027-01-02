@@ -1,8 +1,10 @@
 // openmui.accesskit:node --- what a node of the semantic tree is to assistive technology, in the words of AccessKit's model, and
 // what an assistive technology's request means on it. No platform and no connection is known here.
 //
-// A node keeps its id as a 64-bit key (FNV-1a of the path), so that it is the same node from one update to the next. Roles are
-// the registry's own mapping (roles.json, `accesskit`).
+// What a node tells is the specification's `told`; the words for it — roles, states, properties, actions — are the registry's
+// `accesskit` columns. Here is what each of those words is of AccessKit's, and a word that is none does not compile.
+//
+// A node keeps its id as a 64-bit key (FNV-1a of the path), so that it is the same node from one update to the next.
 export module openmui.accesskit:node;
 
 import std;
@@ -46,7 +48,18 @@ enum class Action : std::uint8_t {
     set_value,
     show_context_menu,
 };
-inline constexpr std::size_t action_count = 22;
+// Their names, as AccessKit and the registry write them.
+inline constexpr std::array<std::string_view, 22> action_names{
+    "Click",         "Focus",         "Blur",
+    "Collapse",      "Expand",        "CustomAction",
+    "Decrement",     "Increment",     "HideTooltip",
+    "ShowTooltip",   "ReplaceSelectedText", "ScrollDown",
+    "ScrollLeft",    "ScrollRight",   "ScrollUp",
+    "ScrollIntoView", "ScrollToPoint", "SetScrollOffset",
+    "SetTextSelection", "SetSequentialFocusNavigationStartingPoint", "SetValue",
+    "ShowContextMenu",
+};
+inline constexpr std::size_t action_count = action_names.size();
 
 enum class Toggled : std::uint8_t { none, off, on, mixed };
 
@@ -61,6 +74,7 @@ struct TextSelection {
     friend bool operator==(const TextSelection&, const TextSelection&) = default;
 };
 enum class Live : std::uint8_t { off, polite, assertive };
+enum class Sorted : std::uint8_t { none, ascending, descending };
 
 // A node as AccessKit models one.
 struct Node {
@@ -69,10 +83,11 @@ struct Node {
     std::string                label, description, value, url;
     std::optional<double>      number, min, max, step;
     std::optional<double>      scroll_x, scroll_x_max, scroll_y, scroll_y_max;
-    std::optional<std::size_t> level;
+    std::optional<std::size_t> level, rows;
     std::optional<bool>        selected, expanded;
     Toggled                    toggled = Toggled::none;
     Live                       live = Live::off;
+    Sorted                     sorted = Sorted::none;
     bool disabled = false, readonly = false, required = false, invalid = false, busy = false, hidden = false,
          modal = false, multiselectable = false, visited = false;
     std::uint32_t              actions = 0;       // bits of Action
@@ -106,9 +121,9 @@ struct Node {
 // What a semantic node is to assistive technology (its children's keys from
 // their ids; `key_of` names them).
 [[nodiscard]] Node describe(const SemanticNode& node);
-// The openmui action an AccessKit action means on this node ("" none), with
-// the order click prefers: activate, toggle, select.
-[[nodiscard]] std::string_view click_action(const SemanticNode& node) noexcept;
+// The node's own action that an AccessKit action means on it ("" none): the first in the registry's order that it offers, so
+// a click is `activate` before `toggle` before `select`.
+[[nodiscard]] std::string_view action_for(const SemanticNode& node, Action asked) noexcept;
 
 // What a screen reader (or voice control, or a switch) asks of a node.
 struct Request {

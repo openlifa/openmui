@@ -1,101 +1,159 @@
 {
-  "doc": "states — the state bits of a semantic node. Each has a fixed bit; append-only.",
-  "spec": "0.6",
+  "doc": "states — the state bits of a semantic node. Each has a fixed bit; append-only. `aria` and `accesskit` are its word in each translation; `-` where there is none, and `why`.",
+  "spec": "0.7",
   "state": [
     {
       "name": "disabled",
+      "aria": "aria-disabled",
+      "accesskit": "disabled",
       "doc": "Present but not operable; actions other than `read` are refused."
     },
     {
       "name": "focusable",
+      "aria": "tabindex",
+      "accesskit": "Focus",
       "doc": "Can receive keyboard focus."
     },
     {
       "name": "focused",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "it is the focus of the whole, which each says once: the document's, the tree's",
       "doc": "Has keyboard focus."
     },
     {
       "name": "hovered",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "where the pointer is, a person who uses it knows",
       "doc": "A pointer is over it."
     },
     {
       "name": "pressed",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "it lasts as long as a finger is down",
       "doc": "Being pressed (pointer or key held)."
     },
     {
       "name": "checked",
+      "aria": "aria-checked",
+      "accesskit": "toggled",
       "doc": "On: a checkbox, switch, toggle button or checkable menu item."
     },
     {
       "name": "mixed",
+      "aria": "aria-checked",
+      "accesskit": "toggled",
       "doc": "Neither checked nor unchecked (a tri-state checkbox)."
     },
     {
       "name": "selected",
+      "aria": "aria-selected",
+      "accesskit": "selected",
       "doc": "Selected within its container (an option, a tab, a list item)."
     },
     {
       "name": "expanded",
+      "aria": "aria-expanded",
+      "accesskit": "expanded",
       "doc": "Its controlled content is shown (a disclosure, a combo box, a tree item)."
     },
     {
       "name": "collapsible",
+      "aria": "aria-expanded",
+      "accesskit": "expanded",
       "doc": "Can be expanded or collapsed; `expanded` tells which."
     },
     {
       "name": "busy",
+      "aria": "aria-busy",
+      "accesskit": "busy",
       "doc": "Being updated; its content may change soon."
     },
     {
       "name": "hidden",
+      "aria": "aria-hidden",
+      "accesskit": "hidden",
       "doc": "Not shown (kept in the tree for virtualised or off-screen content)."
     },
     {
       "name": "offscreen",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "a reader goes there, and it is scrolled into view",
       "doc": "Outside the visible area of its scroll container."
     },
     {
       "name": "invalid",
+      "aria": "aria-invalid",
+      "accesskit": "invalid",
       "doc": "Its value fails validation."
     },
     {
       "name": "required",
+      "aria": "aria-required",
+      "accesskit": "required",
       "doc": "Must have a value before the form it belongs to is submitted."
     },
     {
       "name": "readonly",
+      "aria": "aria-readonly",
+      "accesskit": "read_only",
       "doc": "Its value can be read and selected but not changed."
     },
     {
       "name": "editable",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "its role says so, and `readonly` where it is not",
       "doc": "Its text can be edited."
     },
     {
       "name": "multiline",
+      "aria": "aria-multiline",
+      "accesskit": "-",
+      "why": "AccessKit has a role for it and no property",
       "doc": "A text field that accepts line breaks."
     },
     {
       "name": "multiselectable",
+      "aria": "aria-multiselectable",
+      "accesskit": "multiselectable",
       "doc": "A container in which several items can be selected."
     },
     {
       "name": "modal",
+      "aria": "aria-modal",
+      "accesskit": "modal",
       "doc": "A dialog that blocks the rest of the application."
     },
     {
       "name": "default",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "neither has a word for the button that Enter presses",
       "doc": "The default button of its dialog or form."
     },
     {
       "name": "visited",
+      "aria": "-",
+      "accesskit": "visited",
+      "why": "a page's own links say it, and to nobody else",
       "doc": "A link that has been followed."
     },
     {
       "name": "animating",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "what is said of it is where it goes",
       "doc": "Moving; bounds and values given are those of the target state."
     },
     {
       "name": "removing",
+      "aria": "-",
+      "accesskit": "-",
+      "why": "it is gone for who reads",
       "doc": "Leaving the tree (exit animation); accepts no actions (S-4)."
     }
   ]

@@ -1,86 +1,345 @@
 {
-  "doc": "properties — what a node of a document is beyond its text (S-16): a heading's level and anchor, a link's address, a code block's language. Each has a type (`bool`, `i64`, `string`, or `enum` with its `values`) and the roles it is stated on (none listed: any role). Append-only.",
-  "spec": "0.6",
+  "doc": "properties — what a node is beyond its text and its value (S-16): a heading's level and anchor, a link's address, how far a slider goes, how many rows a list has. Each has a type (`bool`, `i64`, `f64`, `string`, or `enum` with its `values`) and the roles it is stated on (none listed: any role). `aria` and `accesskit` are its word in each translation; `-` where there is none, and `why`. Append-only.",
+  "spec": "0.7",
   "property": [
     {
       "name": "level",
       "type": "i64",
-      "roles": ["heading"],
-      "doc": "A heading's level, 1 to 6 (also its `value`)."
+      "roles": [
+        "heading",
+        "tree_item"
+      ],
+      "aria": "aria-level",
+      "accesskit": "level",
+      "doc": "A heading's level, 1 to 6; how deep a tree's item lies, from 1."
     },
     {
       "name": "anchor",
       "type": "string",
       "roles": [],
+      "aria": "id",
+      "accesskit": "-",
+      "why": "it is an address, and nobody is told it",
       "doc": "The fragment that names the node in its document (`#anchor`)."
     },
     {
       "name": "href",
       "type": "string",
-      "roles": ["link"],
+      "roles": [
+        "link"
+      ],
+      "aria": "href",
+      "accesskit": "url",
       "doc": "A link's address as written; not resolved."
     },
     {
       "name": "title",
       "type": "string",
-      "roles": ["link", "image"],
+      "roles": [
+        "link",
+        "image"
+      ],
+      "aria": "title",
+      "accesskit": "-",
+      "why": "its name says it, where it says anything new",
       "doc": "A link's or an image's title."
     },
     {
       "name": "source",
       "type": "string",
-      "roles": ["image"],
+      "roles": [
+        "image"
+      ],
+      "aria": "src",
+      "accesskit": "-",
+      "why": "a picture is told by its name",
       "doc": "An image's source as written; not resolved."
     },
     {
       "name": "language",
       "type": "string",
-      "roles": ["code"],
+      "roles": [
+        "code"
+      ],
+      "aria": "data-language",
+      "accesskit": "-",
+      "why": "neither has a word for the language of code",
       "doc": "The language of a block of code (`cpp`, `ts`)."
     },
     {
       "name": "ordered",
       "type": "bool",
-      "roles": ["list"],
+      "roles": [
+        "list"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "HTML has an element for it (`ol`), and AccessKit no word",
       "doc": "The list's items are numbered."
     },
     {
       "name": "start",
       "type": "i64",
-      "roles": ["list"],
+      "roles": [
+        "list"
+      ],
+      "aria": "start",
+      "accesskit": "-",
+      "why": "a reader counts the items",
       "doc": "The number of an ordered list's first item."
     },
     {
       "name": "tight",
       "type": "bool",
-      "roles": ["list"],
+      "roles": [
+        "list"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "it is how close the items stand",
       "doc": "The list's items are set close: their paragraphs are not set apart."
     },
     {
       "name": "align",
       "type": "enum",
-      "values": ["left", "center", "right"],
-      "roles": ["cell", "column_header", "row_header"],
+      "values": [
+        "left",
+        "center",
+        "right"
+      ],
+      "roles": [
+        "cell",
+        "column_header",
+        "row_header"
+      ],
+      "aria": "align",
+      "accesskit": "-",
+      "why": "it is where the text stands",
       "doc": "How a table's cell is aligned."
     },
     {
       "name": "raw",
       "type": "enum",
-      "values": ["html"],
-      "roles": ["code"],
+      "values": [
+        "html"
+      ],
+      "roles": [
+        "code"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "it is the source, and not what is read",
       "doc": "The text is markup embedded in the document, in this language. A rendering writes it out as markup only where the node's origin is `app` (S-3)."
     },
     {
       "name": "comment",
       "type": "string",
-      "roles": ["none"],
+      "roles": [
+        "none"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "no reader is shown it",
       "doc": "A comment's text: no rendering shows it; a rendering that writes the document's source keeps it."
     },
     {
       "name": "output",
       "type": "bool",
       "roles": [],
+      "aria": "data-output",
+      "accesskit": "-",
+      "why": "it is for who takes the source from the page",
       "doc": "What the node holds is what a block of the document gives when it runs (a live example of a block of code): a rendering shows it; a rendering that writes the document's source leaves it out — the block says it."
+    },
+    {
+      "name": "min",
+      "type": "f64",
+      "roles": [
+        "slider",
+        "spin_button",
+        "progress",
+        "meter",
+        "scroll_bar",
+        "splitter",
+        "timeline"
+      ],
+      "aria": "aria-valuemin",
+      "accesskit": "min_numeric_value",
+      "doc": "The least its `value` can be. Of `progress` and `meter` 0 where it is not stated."
+    },
+    {
+      "name": "max",
+      "type": "f64",
+      "roles": [
+        "slider",
+        "spin_button",
+        "progress",
+        "meter",
+        "scroll_bar",
+        "splitter",
+        "timeline"
+      ],
+      "aria": "aria-valuemax",
+      "accesskit": "max_numeric_value",
+      "doc": "The most its `value` can be. Of `progress` and `meter` 1 where it is not stated."
+    },
+    {
+      "name": "step",
+      "type": "f64",
+      "roles": [
+        "slider",
+        "spin_button",
+        "progress",
+        "meter",
+        "scroll_bar",
+        "splitter",
+        "timeline"
+      ],
+      "aria": "-",
+      "accesskit": "numeric_value_step",
+      "why": "ARIA has no word for it",
+      "doc": "How far one step goes."
+    },
+    {
+      "name": "says",
+      "type": "string",
+      "roles": [
+        "slider",
+        "spin_button",
+        "progress",
+        "meter",
+        "scroll_bar",
+        "splitter",
+        "timeline"
+      ],
+      "aria": "aria-valuetext",
+      "accesskit": "value",
+      "doc": "Its `value` in words, where a number says too little: \"3 of 5 stars\", \"Tuesday\"."
+    },
+    {
+      "name": "scroll_x",
+      "type": "f64",
+      "roles": [
+        "scroll_view"
+      ],
+      "aria": "-",
+      "accesskit": "scroll_x",
+      "why": "a page's own element scrolls, and says it",
+      "doc": "How far it is scrolled, from its left."
+    },
+    {
+      "name": "scroll_y",
+      "type": "f64",
+      "roles": [
+        "scroll_view"
+      ],
+      "aria": "-",
+      "accesskit": "scroll_y",
+      "why": "a page's own element scrolls, and says it",
+      "doc": "How far it is scrolled, from its top."
+    },
+    {
+      "name": "scroll_x_max",
+      "type": "f64",
+      "roles": [
+        "scroll_view"
+      ],
+      "aria": "-",
+      "accesskit": "scroll_x_max",
+      "why": "a page's own element scrolls, and says it",
+      "doc": "How far it can be scrolled that way."
+    },
+    {
+      "name": "scroll_y_max",
+      "type": "f64",
+      "roles": [
+        "scroll_view"
+      ],
+      "aria": "-",
+      "accesskit": "scroll_y_max",
+      "why": "a page's own element scrolls, and says it",
+      "doc": "How far it can be scrolled that way."
+    },
+    {
+      "name": "rows",
+      "type": "i64",
+      "roles": [
+        "list",
+        "list_box",
+        "tree",
+        "tree_item",
+        "grid",
+        "table"
+      ],
+      "aria": "aria-rowcount",
+      "accesskit": "row_count",
+      "doc": "How many it has, whether or not all of them are in the tree (S-7): a list's items, a table's rows, what a tree's item holds."
+    },
+    {
+      "name": "sort",
+      "type": "enum",
+      "values": [
+        "ascending",
+        "descending",
+        "none"
+      ],
+      "roles": [
+        "column_header"
+      ],
+      "aria": "aria-sort",
+      "accesskit": "sort_direction",
+      "doc": "How a table is sorted by this column."
+    },
+    {
+      "name": "options",
+      "type": "list<string>",
+      "roles": [
+        "combo_box"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "it is opened, and each is an option to hear",
+      "doc": "What it can be set to, before it is opened."
+    },
+    {
+      "name": "earliest",
+      "type": "string",
+      "roles": [
+        "combo_box"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "a day that cannot be chosen is disabled",
+      "doc": "The first day (or time) it can be set to, as ISO 8601 writes it."
+    },
+    {
+      "name": "latest",
+      "type": "string",
+      "roles": [
+        "combo_box"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "a day that cannot be chosen is disabled",
+      "doc": "The last day (or time) it can be set to, as ISO 8601 writes it."
+    },
+    {
+      "name": "tone",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "roles": [
+        "status",
+        "alert_dialog"
+      ],
+      "aria": "-",
+      "accesskit": "-",
+      "why": "its words say it",
+      "doc": "What kind of news it is."
     }
   ]
 }

@@ -5,7 +5,7 @@ says it in the words of [AccessKit](https://accesskit.dev), whose adapters serve
 
 | Part | What it is |
 |---|---|
-| `describe`, `act_of` | a node as AccessKit models one, and a request as the node's own action. The roles are the registry's (`registry/roles.json`) |
+| `describe`, `act_of` | a node as AccessKit models one, and a request as the node's own action. The words are the registry's `accesskit` columns (S-19, S-20); one that AccessKit has not does not compile |
 | `made`, `request_of` | the same as AccessKit's structures |
 | `Reading` | one conversation with a program: lines out, lines in |
 | `View` | one window of it: the tree beneath a node, what changed in it, what is asked of it |

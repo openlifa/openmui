@@ -3,7 +3,7 @@
 [package]
 namespace   = "openlifa"
 name        = "openmui-accesskit"
-version     = "0.6.2"
+version     = "0.7.0"
 description = "The semantic tree of openmui as AccessKit's, read from a program over openmui.tree@0.1, and what a screen reader asks brought back to it"
 license     = "Apache-2.0"
 authors     = ["OpenLifa"]

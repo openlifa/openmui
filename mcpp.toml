@@ -9,7 +9,7 @@
 [package]
 namespace   = "openlifa"
 name        = "openmui"
-version     = "0.6.2"
+version     = "0.7.0"
 description = "openmui: the semantic tree, view IR, state and verbs, host, render and C ABI contracts — the specification and its C++ module"
 license     = "Apache-2.0"
 authors     = ["OpenLifa", "Sunrisepeak"]
@@ -17,7 +17,7 @@ repo        = "https://github.com/openlifa/openmui"
 
 [package.metadata.openmui]
 kind = "spec"
-spec = "0.6"
+spec = "0.7"
 
 [targets.openmui-spec]
 kind = "lib"
@@ -28,4 +28,5 @@ sources = ["src/*.cppm", "src/*.cpp", "src/generated/*.cppm"]
 include_dirs = ["include"]
 
 [dev-dependencies]
-boost-ext.ut = "2.3.1"
+boost-ext.ut  = "2.3.1"
+nlohmann.json = "3.12.0"  # conformance/T is read by the tests; the module itself is the standard library alone

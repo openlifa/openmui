@@ -78,7 +78,7 @@ Request asks(const View& view, std::string_view label, Action action) {
 void fill(Program& program) {
     program.add(node("app", Role::application, "Notes", {"app/title", "app/delete", "app/wake", "app/loud"}));
     auto title = node("app/title", Role::heading, "Today");
-    title.value = Value(2);
+    title.properties.set("level", 2);
     program.add(title);
     auto remove = node("app/delete", Role::button, "Delete");
     remove.states.set(State::focusable).set(State::focused);
@@ -86,12 +86,12 @@ void fill(Program& program) {
     remove.bounds = Rect{10, 20, 80, 32};
     program.add(remove);
     auto wake = node("app/wake", Role::switch_, "Wake me");
-    wake.value = Value(false);
     wake.actions.push_back({.name = "toggle", .effect = Effect::reversible, .verb = {}, .answer = {}, .args = {}, .person = false});
     wake.actions.push_back({.name = "sign", .effect = Effect::reversible, .verb = {}, .answer = {}, .args = {}, .person = true});
     program.add(wake);
     auto loud = node("app/loud", Role::slider, "Loudness");
-    loud.value = Value{}.set("value", 0.5).set("min", 0.0).set("max", 1.0);
+    loud.value = 0.5;
+    loud.properties.set("min", 0.0).set("max", 1.0);
     loud.actions.push_back({.name = "set_value", .effect = Effect::reversible, .verb = {}, .answer = {}, .args = {{"value", "f64"}}, .person = false});
     program.add(loud);
 }
@@ -117,7 +117,7 @@ int main() {
         expect(view.refresh().has_value() && !view.has_changed()) << "nothing is told twice";
 
         auto wake = program.nodes["app/wake"];
-        wake.value = Value(true);
+        wake.states.set(State::checked);
         expect(program.changed({.updated = {wake}}).has_value() && view.refresh().has_value() && view.has_changed());
         const auto changed = text_of(view.changed());
         expect(changed.contains("Wake me") && !changed.contains("Loudness")) << "the node alone: " << changed;

@@ -1,4 +1,4 @@
-# The openmui specification, version 0.6
+# The openmui specification, version 0.7
 
 Status: draft. This document is normative. Version 0.2 added the view
 document, the expression language, the Script Binding Profile and the
@@ -19,7 +19,10 @@ the signals a view document takes from its host (V-7), and 0.5.6 a row that leav
 whole what it has no room for (V-8) and a multi-line field that submits with Enter
 (`text_box`'s `submit_on_enter`); version 0.6 writes a view that another program
 shows with the builders (V-9, V-10) and takes `defineView` out of
-stubs/define.d.ts; 0.6.1 adds a press held still, `hold` (P-1). The tables it refers to are in
+stubs/define.d.ts; 0.6.1 adds a press held still, `hold` (P-1), and 0.6.2 the tree
+over a connection (§9) and the package that gives it to AccessKit (accesskit/); version
+0.7 gives each fact of a node one place (S-18), which moves what had two, and makes
+the words of both translations columns of the registry (S-19, S-20). The tables it refers to are in
 [docs/registry.md](docs/registry.md), generated from [registry/](registry/); where
 the two disagree, the registry is right and this text is wrong. The registry and
 the data formats this text defines are JSON: a JSON snapshot is a file's
@@ -38,7 +41,7 @@ What is settled and what still moves, in this draft:
   the minor version and is named in this paragraph's list of versions.
 - **Moving**: the motion registry and its recipes (§10), the component
   contracts and the view schema (§11), and the extensions (§16). Additions are
-  expected in 0.6's patch versions; what they hold today may still be renamed
+  expected in 0.7's patch versions; what they hold today may still be renamed
   or reshaped, in a minor version.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. Each
@@ -89,16 +92,29 @@ stable across versions (G-2).
 ### 3.1 Nodes
 
 A node has an `id`, a `role`, a `name`, a `description`, a `value`, an
-`origin`, a set of `state` bits, a list of `actions`, optional `bounds` and the
-ids of its `children` (docs/registry.md lists roles and states), and, for a
-node of a document, its `properties` and `marks` (below). Its wire form
+`origin`, a set of `state` bits, `properties`, a list of `actions`, optional
+`bounds`, the ids of its `children` (docs/registry.md lists roles, states and
+properties), and, for a node of a document, `marks` (below). Its wire form
 is a JSON object with those keys; enumerations are written by name; absent
-fields are omitted. A heading's `value` is its level, 1 to 6: a view makes any
-node a heading with the properties `role` and `level`.
+fields are omitted.
 
-A node of a document says what it is beyond its text in `properties`, an
+- **S-18** One fact has one place. What the registry names is stated under its
+  name: a state in `state`, a property in `properties`. `value` is what the
+  node's value is — what `set_value` replaces, or what the node shows — and
+  nothing else:
+  - a node whose role tells `checked` (a switch, a checkbox) has no `value`:
+    `checked` and `mixed` say it; neither has a heading: `level` says it;
+  - on a role marked as a number's (a slider, a meter, a scroll bar) it is that
+    number, or absent where it is not known; how far it goes is `min`, `max`
+    and `step`, and its words, where a number says too little, are `says`;
+  - a value of several parts (the two ends of a range) is an object of them,
+    and no part has the name of a property that is stated on the role.
+
+A node says what it is beyond its text and its value in `properties`, an
 object of named, typed values (registry/properties.json): a heading's `level`
-and `anchor`, a link's `href`, a block of code's `language`, a list's `start`.
+and `anchor`, a link's `href`, a slider's `min` and `max`, a table's `rows`, a
+block of code's `language`, a list's `start`. A view makes any node a heading
+with the universal properties `role` and `level`.
 Every rendering of the tree reads them from there — the pixels, an HTML or a
 Markdown writing of the document, an accessibility tree, an agent — so a
 writing of the document loses nothing the tree holds. What a block of the
@@ -110,8 +126,7 @@ document gives when it runs (a live example of a block of code) is marked
   type (an `enum`'s, one of its values), on a node whose role is one of the
   property's roles (a property that lists none is stated on any). A reader
   keeps a property it does not know and gives it no meaning. What a property
-  states is not also put in `description` or `value` (a heading's level
-  excepted: `value` holds it as before).
+  states is not also put in `description`.
 
 A node's text (`name`) says what its parts are in `marks`: a list of ranges,
 each `{kind, start, end}` with `kind` one of registry/marks.json — `emphasis`,
@@ -127,6 +142,33 @@ where it stands in the text. A hard line break is the line feed in `name`.
   meet (a writer splits formatting that crosses). A mark whose kind the
   registry gives a node MUST name one of the node's children in `node`; no
   other mark has one. A reader ignores a mark whose kind it does not know.
+
+**To a person's assistive technology** the tree is told in that technology's own
+words: in a page's HTML (ARIA), and to a system's screen reader (AccessKit). Both
+are translations, and no second source: the same node always gives the same words.
+
+- **S-19** The words are the registry's. Each role, state and property has one in
+  each translation (`aria`, `accesskit`), and each action one for who asks for it
+  (`accesskit`); `-` means there is none, and the entry says `why`. A translation
+  tells what has a word and nothing else. What is stated is told, and besides:
+  - a node whose role tells `checked` or `selected` is also told not to be;
+    so is `selected` on a node that offers `select`; `mixed` is `checked`, mixed;
+  - `collapsible`, or an offered `expand`, is `expanded`, false, where it is not;
+  - `progress` and `meter` with a `value` go from 0 to 1 where they do not say;
+  - a role marked `live` is told when it changes, without being asked for;
+  - in HTML: a button's `checked` is `aria-pressed`; only a table has a count of
+    rows; the role `application` is not written, for it turns a reader's own
+    reading off; and a role that takes no name there is named by its text.
+- **S-20** What a person asks for through an assistive technology is one of the
+  node's own actions, found by the same words: the first, in the registry's order,
+  that has the word and that the node offers. An action that has none, or whose
+  word another has taken, is offered by its name if it takes no arguments. It is
+  then decided as any request is (S-10, S-11): a translation grants nothing. Its
+  asker is the person; that it was made by the program that reads for them, and
+  not by the host's own input, is known, so the person's own actions are not among
+  what it can ask for.
+
+`conformance/T` holds the cases: nodes, and what each is in both.
 
 `bounds` are in logical pixels. While a node animates, its bounds and values
 are those of the **target** state (state `animating`).
@@ -583,6 +625,7 @@ script language, TypeScript (JavaScript when its types are blanked).
 | Level | Content | Status |
 |---|---|---|
 | S | Semantics and behaviour: contracts, keys, effects; every way of writing a view yields the same tree; a script yields the same results | normative |
+| T | What a node tells, in each translation: HTML, AccessKit (S-16, S-18 to S-20) | normative |
 | A | Layout snapshots, animation values at given instants, text layout | normative |
 | B | Rendering: CPU byte-identical, GPU within tolerance | advisory |
 | C | Platform adaptation tables | informative |
@@ -603,7 +646,7 @@ the bus: `none`, `read`, `reversible`, `irreversible` or `external` (the
 default). A build MAY leave the bus interface out altogether; it then answers
 nothing, to anyone.
 
-## 15. Not addressed by 0.6
+## 15. Not addressed by 0.7
 
 How grants are stored and carried, their expiry, and budgets (openas §8); mapping to native controls
 of other frameworks beyond the Core profile; world-space UI, gamepad

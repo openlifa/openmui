@@ -29,9 +29,13 @@ std::vector<Violation> check(const SemanticNode& node) {
             switch (info.type) {
                 case PropType::boolean: typed = value.type() == Value::Type::boolean; break;
                 case PropType::i64: typed = value.type() == Value::Type::integer; break;
+                case PropType::f64: typed = value.is_number(); break;
                 case PropType::string: typed = value.type() == Value::Type::text; break;
                 case PropType::choice:
                     typed = value.type() == Value::Type::text && std::ranges::find(info.values, value.as_string()) != info.values.end();
+                    break;
+                case PropType::string_list:
+                    typed = value.list() && std::ranges::all_of(*value.list(), [](const Value& one) { return one.type() == Value::Type::text; });
                     break;
                 default: break;
             }
@@ -39,6 +43,24 @@ std::vector<Violation> check(const SemanticNode& node) {
         }
     else if (!node.properties.is_null())
         out.push_back({"S-16", node.id, "`properties` is not an object"});
+    // One fact has one place: what the registry names is not in `value` too.
+    const auto role = static_cast<std::size_t>(node.role);
+    if (role < roles.size() && !node.value.is_null()) {
+        if (roles[role].tells == name(State::checked))
+            out.push_back({"S-18", node.id, std::format("a {} has no value: `checked` and `mixed` say what it is", name(node.role))});
+        else if (node.role == Role::heading)
+            out.push_back({"S-18", node.id, "a heading has no value: its level is the property `level`"});
+        else if (roles[role].number && !node.value.is_number())
+            out.push_back({"S-18", node.id, std::format("the value of a {} is a number", name(node.role))});
+        if (const Value::Map* parts = node.value.map())
+            for (const auto& [key, value] : *parts) {
+                const auto listed = parse_node_property(key);
+                if (!listed) continue;
+                const auto& stated_on = node_properties[static_cast<std::size_t>(*listed)].roles;
+                if (std::ranges::find(stated_on, node.role) != stated_on.end())
+                    out.push_back({"S-18", node.id, std::format("`{}` in the value is the property `{}`", key, key)});
+            }
+    }
     if (!node.marks.empty()) {
         const std::uint32_t length = code_points(node.name);
         std::vector<const Mark*> open;  // the marks the current one is inside of

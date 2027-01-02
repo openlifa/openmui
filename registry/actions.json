@@ -1,25 +1,29 @@
 {
-  "doc": "actions — the common verbs of semantic nodes. Keyboard, pointer, agents and scripts all reach a component through these (and the component's own, declared in its contract). `effect` is the default classification; a component or an application may declare a stronger one for a particular node (a delete button's `activate` is `irreversible`), never a weaker one. Argument types: bool, i64, f64, string, point, rect, size.",
-  "spec": "0.6",
+  "doc": "actions — the common verbs of semantic nodes. Keyboard, pointer, agents and scripts all reach a component through these (and the component's own, declared in its contract). `effect` is the default classification; a component or an application may declare a stronger one for a particular node (a delete button's `activate` is `irreversible`), never a weaker one. Argument types: bool, i64, f64, string, point, rect, size. `accesskit` is what a screen reader asks for it by: where several of a node's are asked for by `Click`, the first of `activate`, `toggle` and `select` is, and the others by name (`CustomAction`), as is what has no word of its own. HTML has no words for what is done: a page's events do it.",
+  "spec": "0.7",
   "action": [
     {
       "name": "activate",
       "effect": "reversible",
+      "accesskit": "Click",
       "doc": "Do what the element is for: press a button, follow a link, choose an option."
     },
     {
       "name": "focus",
       "effect": "read",
+      "accesskit": "Focus",
       "doc": "Move keyboard focus to the element."
     },
     {
       "name": "blur",
       "effect": "read",
+      "accesskit": "Blur",
       "doc": "Remove keyboard focus from the element."
     },
     {
       "name": "toggle",
       "effect": "reversible",
+      "accesskit": "Click",
       "doc": "Flip the checked state of a checkbox, switch or toggle button."
     },
     {
@@ -28,51 +32,61 @@
       "args": {
         "value": "any"
       },
+      "accesskit": "SetValue",
       "doc": "Replace the value (a slider's number, a text field's text, a select's choice)."
     },
     {
       "name": "increment",
       "effect": "reversible",
+      "accesskit": "Increment",
       "doc": "Step the value up."
     },
     {
       "name": "decrement",
       "effect": "reversible",
+      "accesskit": "Decrement",
       "doc": "Step the value down."
     },
     {
       "name": "expand",
       "effect": "reversible",
+      "accesskit": "Expand",
       "doc": "Show the controlled content."
     },
     {
       "name": "collapse",
       "effect": "reversible",
+      "accesskit": "Collapse",
       "doc": "Hide the controlled content."
     },
     {
       "name": "select",
       "effect": "reversible",
+      "accesskit": "Click",
       "doc": "Select the element within its container."
     },
     {
       "name": "deselect",
       "effect": "reversible",
+      "accesskit": "CustomAction",
       "doc": "Remove the element from its container's selection."
     },
     {
       "name": "dismiss",
       "effect": "reversible",
+      "accesskit": "CustomAction",
       "doc": "Close a dialog, menu, popup or tooltip without choosing."
     },
     {
       "name": "open_menu",
       "effect": "read",
+      "accesskit": "ShowContextMenu",
       "doc": "Open the element's context menu."
     },
     {
       "name": "scroll_into_view",
       "effect": "read",
+      "accesskit": "ScrollIntoView",
       "doc": "Scroll the containers so the element is visible."
     },
     {
@@ -82,6 +96,7 @@
         "x": "f64 | end | page | -page",
         "y": "f64 | end | page | -page"
       },
+      "accesskit": "SetScrollOffset",
       "doc": "Scroll a scroll view to a content offset: a distance, or `end`, `page`, `-page`."
     },
     {
@@ -91,6 +106,7 @@
         "dx": "f64 | page | -page",
         "dy": "f64 | page | -page"
       },
+      "accesskit": "ScrollUp ScrollDown ScrollLeft ScrollRight",
       "doc": "Scroll a scroll view by a distance, or by `page` / `-page`."
     },
     {
@@ -100,6 +116,7 @@
         "anchor": "i64",
         "focus": "i64"
       },
+      "accesskit": "SetTextSelection",
       "doc": "Set the text selection of a text field (grapheme offsets)."
     },
     {
@@ -108,6 +125,7 @@
       "args": {
         "text": "string"
       },
+      "accesskit": "ReplaceSelectedText",
       "doc": "Replace the selected text of a text field (typing, pasting)."
     },
     {
@@ -117,6 +135,8 @@
         "x": "f64",
         "y": "f64"
       },
+      "accesskit": "-",
+      "why": "it needs a place to move to, which no reader gives",
       "doc": "Move a positioned item (a canvas item, a paddle) to a point."
     },
     {
@@ -126,6 +146,8 @@
         "width": "f64",
         "height": "f64"
       },
+      "accesskit": "-",
+      "why": "it needs a size, which no reader gives",
       "doc": "Resize a positioned item."
     },
     {
@@ -134,6 +156,7 @@
       "args": {
         "time": "f64"
       },
+      "accesskit": "SetValue",
       "doc": "Move a timeline's playhead to a time in seconds."
     }
   ]

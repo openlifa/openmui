@@ -1,6 +1,6 @@
 {
   "doc": "profiles — what a distribution of openmui provides.",
-  "spec": "0.6",
+  "spec": "0.7",
   "profile": [
     {
       "name": "full",

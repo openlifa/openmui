@@ -13,7 +13,7 @@ struct RoleName {
     accesskit_role   role;
 };
 
-// The names roles.toml's `accesskit` column uses, as AccessKit's roles.
+// The names roles.json's `accesskit` column uses, as AccessKit's roles.
 constexpr RoleName role_names[] = {
     {"TextRun", ACCESSKIT_ROLE_TEXT_RUN},
     {"Navigation", ACCESSKIT_ROLE_NAVIGATION},
@@ -91,7 +91,7 @@ consteval bool every_role_maps() {
         if (!role_of(r.accesskit)) return false;
     return role_of("Window").has_value();
 }
-static_assert(every_role_maps(), "a role in roles.toml names no AccessKit role");
+static_assert(every_role_maps(), "a role in roles.json names no AccessKit role");
 
 // Action is AccessKit's order.
 static_assert(static_cast<int>(Action::click) == ACCESSKIT_ACTION_CLICK && static_cast<int>(Action::focus) == ACCESSKIT_ACTION_FOCUS &&
@@ -138,6 +138,9 @@ accesskit_node* make(const Node& d, float scale, bool root) {
     }
     if (d.scroll_y_max) accesskit_node_set_scroll_y_max(n, *d.scroll_y_max);
     if (d.level) accesskit_node_set_level(n, *d.level);
+    if (d.rows) accesskit_node_set_row_count(n, *d.rows);
+    if (d.sorted != Sorted::none)
+        accesskit_node_set_sort_direction(n, d.sorted == Sorted::ascending ? ACCESSKIT_SORT_DIRECTION_ASCENDING : ACCESSKIT_SORT_DIRECTION_DESCENDING);
     if (d.selected) accesskit_node_set_selected(n, *d.selected);
     if (d.expanded) accesskit_node_set_expanded(n, *d.expanded);
     switch (d.toggled) {
