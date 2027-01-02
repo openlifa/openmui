@@ -10,15 +10,18 @@ import :types;
 
 export namespace omui::spec {
 
-inline constexpr std::string_view version = "0.6";
+inline constexpr std::string_view version = "0.7";
 inline constexpr int version_major = 0;
-inline constexpr int version_minor = 6;
+inline constexpr int version_minor = 7;
 
 struct RoleInfo {
     std::string_view name;
     std::string_view aria;
     std::string_view accesskit;
     bool             interactive;
+    std::string_view tells;   // a state it is said to be without, too: checked, selected
+    bool             number;  // its value is a number, within its min and max
+    std::string_view live;    // a change of it is said by itself: polite, assertive
     std::string_view doc;
 };
 
@@ -94,73 +97,73 @@ enum class Role : std::uint8_t {
 };
 
 inline constexpr std::array<RoleInfo, 67> roles{{
-    {"none", "none", "GenericContainer", false, "Not exposed: presentation only."},
-    {"generic", "generic", "GenericContainer", false, "A container with no meaning of its own."},
-    {"application", "application", "Application", false, "The root of an application's interface."},
-    {"window", "none", "Window", false, "A top-level window."},
-    {"dialog", "dialog", "Dialog", false, "A dialog window."},
-    {"alert_dialog", "alertdialog", "AlertDialog", false, "A dialog that interrupts to report something urgent."},
-    {"group", "group", "Group", false, "A set of related elements."},
-    {"region", "region", "Region", false, "A significant section the user may want to jump to."},
-    {"toolbar", "toolbar", "Toolbar", false, "A row of controls."},
-    {"separator", "separator", "Splitter", false, "A divider between groups of content."},
-    {"text", "none", "Label", false, "A run of static text."},
-    {"heading", "heading", "Heading", false, "A heading; `value` holds the level."},
-    {"paragraph", "paragraph", "Paragraph", false, "A paragraph of text."},
-    {"label", "none", "Label", false, "The label of another element."},
-    {"link", "link", "Link", true, "A reference to another resource; activating it has the `external` effect unless it stays in the application."},
-    {"image", "img", "Image", false, "An image; `name` is its text alternative."},
-    {"figure", "figure", "Figure", false, "A self-contained illustration with a caption."},
-    {"button", "button", "Button", true, "Performs an action when activated."},
-    {"toggle_button", "button", "Button", true, "A button with an on/off state."},
-    {"checkbox", "checkbox", "CheckBox", true, "A checkable option."},
-    {"radio", "radio", "RadioButton", true, "One option of a radio group."},
-    {"radio_group", "radiogroup", "RadioGroup", false, "A set of mutually exclusive options."},
-    {"switch", "switch", "Switch", true, "An on/off switch."},
-    {"slider", "slider", "Slider", true, "Chooses a value in a range by moving a thumb."},
-    {"spin_button", "spinbutton", "SpinButton", true, "Chooses a value by stepping it."},
-    {"progress", "progressbar", "ProgressIndicator", false, "Shows the progress of a task."},
-    {"meter", "meter", "Meter", false, "Shows a measurement within a known range."},
-    {"text_box", "textbox", "TextInput", true, "A text field."},
-    {"search_box", "searchbox", "SearchInput", true, "A text field for a search query."},
-    {"combo_box", "combobox", "ComboBox", true, "A text field or button with a popup of choices."},
-    {"list_box", "listbox", "ListBox", true, "A list of selectable options."},
-    {"option", "option", "ListBoxOption", true, "An option of a list box or combo box."},
-    {"list", "list", "List", false, "A list of items."},
-    {"list_item", "listitem", "ListItem", false, "An item of a list."},
-    {"menu", "menu", "Menu", false, "A list of commands."},
-    {"menu_bar", "menubar", "MenuBar", false, "A horizontal menu at the top of a window."},
-    {"menu_item", "menuitem", "MenuItem", true, "A command of a menu."},
-    {"menu_item_checkbox", "menuitemcheckbox", "MenuItemCheckBox", true, "A checkable command of a menu."},
-    {"menu_item_radio", "menuitemradio", "MenuItemRadio", true, "One of exclusive commands of a menu."},
-    {"tab_list", "tablist", "TabList", false, "The tabs of a tabbed view."},
-    {"tab", "tab", "Tab", true, "A tab; selecting it shows its panel."},
-    {"tab_panel", "tabpanel", "TabPanel", false, "The content of a tab."},
-    {"tooltip", "tooltip", "Tooltip", false, "A popup describing an element."},
-    {"tree", "tree", "Tree", true, "A hierarchical list."},
-    {"tree_item", "treeitem", "TreeItem", true, "An item of a tree."},
-    {"grid", "grid", "Grid", true, "A table of interactive cells."},
-    {"table", "table", "Table", false, "A table of data."},
-    {"row", "row", "Row", false, "A row of a grid or table."},
-    {"cell", "cell", "Cell", false, "A cell of a grid or table."},
-    {"column_header", "columnheader", "ColumnHeader", false, "The header of a column."},
-    {"row_header", "rowheader", "RowHeader", false, "The header of a row."},
-    {"scroll_view", "none", "ScrollView", false, "A scrollable viewport onto larger content."},
-    {"scroll_bar", "scrollbar", "ScrollBar", true, "Controls the position of a scroll view."},
-    {"canvas", "none", "Canvas", false, "A two-dimensional surface of positioned items (OMUI_EXT_canvas)."},
-    {"document", "document", "Document", false, "A document: content to read rather than an application to operate."},
-    {"article", "article", "Article", false, "A self-contained composition within a document."},
-    {"code", "code", "Code", false, "Source code or other computer text."},
-    {"status", "status", "Status", false, "A live region reporting status."},
-    {"timer", "timer", "Timer", false, "A live region showing elapsed or remaining time."},
-    {"video", "none", "Video", false, "A video player."},
-    {"splitter", "separator", "Splitter", true, "A movable divider between two panes."},
-    {"disclosure", "button", "Button", true, "Shows or hides a section of content."},
-    {"timeline", "slider", "Slider", true, "A time axis with a playhead (openmui-ui-timeline)."},
-    {"blockquote", "blockquote", "Blockquote", false, "A section quoted from another source."},
-    {"navigation", "navigation", "Navigation", false, "A landmark: the links or places that move around the application or document."},
-    {"main", "main", "Main", false, "A landmark: the application's or document's main content (one per view)."},
-    {"log", "log", "Log", false, "A live record of what happened, newest last (the actions another actor took, a chat): its new entries read out politely."},
+    {"none", "none", "GenericContainer", false, "", false, "", "Not exposed: presentation only."},
+    {"generic", "generic", "GenericContainer", false, "", false, "", "A container with no meaning of its own."},
+    {"application", "application", "Application", false, "", false, "", "The root of an application's interface."},
+    {"window", "none", "Window", false, "", false, "", "A top-level window."},
+    {"dialog", "dialog", "Dialog", false, "", false, "", "A dialog window."},
+    {"alert_dialog", "alertdialog", "AlertDialog", false, "", false, "assertive", "A dialog that interrupts to report something urgent."},
+    {"group", "group", "Group", false, "", false, "", "A set of related elements."},
+    {"region", "region", "Region", false, "", false, "", "A significant section the user may want to jump to."},
+    {"toolbar", "toolbar", "Toolbar", false, "", false, "", "A row of controls."},
+    {"separator", "separator", "Splitter", false, "", false, "", "A divider between groups of content."},
+    {"text", "none", "Label", false, "", false, "", "A run of static text."},
+    {"heading", "heading", "Heading", false, "", false, "", "A heading; its level is the property `level`."},
+    {"paragraph", "paragraph", "Paragraph", false, "", false, "", "A paragraph of text."},
+    {"label", "none", "Label", false, "", false, "", "The label of another element."},
+    {"link", "link", "Link", true, "", false, "", "A reference to another resource; activating it has the `external` effect unless it stays in the application."},
+    {"image", "img", "Image", false, "", false, "", "An image; `name` is its text alternative."},
+    {"figure", "figure", "Figure", false, "", false, "", "A self-contained illustration with a caption."},
+    {"button", "button", "Button", true, "", false, "", "Performs an action when activated."},
+    {"toggle_button", "button", "Button", true, "checked", false, "", "A button with an on/off state."},
+    {"checkbox", "checkbox", "CheckBox", true, "checked", false, "", "A checkable option."},
+    {"radio", "radio", "RadioButton", true, "checked", false, "", "One option of a radio group."},
+    {"radio_group", "radiogroup", "RadioGroup", false, "", false, "", "A set of mutually exclusive options."},
+    {"switch", "switch", "Switch", true, "checked", false, "", "An on/off switch."},
+    {"slider", "slider", "Slider", true, "", true, "", "Chooses a value in a range by moving a thumb."},
+    {"spin_button", "spinbutton", "SpinButton", true, "", true, "", "Chooses a value by stepping it."},
+    {"progress", "progressbar", "ProgressIndicator", false, "", true, "", "Shows the progress of a task."},
+    {"meter", "meter", "Meter", false, "", true, "", "Shows a measurement within a known range."},
+    {"text_box", "textbox", "TextInput", true, "", false, "", "A text field."},
+    {"search_box", "searchbox", "SearchInput", true, "", false, "", "A text field for a search query."},
+    {"combo_box", "combobox", "ComboBox", true, "", false, "", "A text field or button with a popup of choices."},
+    {"list_box", "listbox", "ListBox", true, "", false, "", "A list of selectable options."},
+    {"option", "option", "ListBoxOption", true, "selected", false, "", "An option of a list box or combo box."},
+    {"list", "list", "List", false, "", false, "", "A list of items."},
+    {"list_item", "listitem", "ListItem", false, "", false, "", "An item of a list."},
+    {"menu", "menu", "Menu", false, "", false, "", "A list of commands."},
+    {"menu_bar", "menubar", "MenuBar", false, "", false, "", "A horizontal menu at the top of a window."},
+    {"menu_item", "menuitem", "MenuItem", true, "", false, "", "A command of a menu."},
+    {"menu_item_checkbox", "menuitemcheckbox", "MenuItemCheckBox", true, "checked", false, "", "A checkable command of a menu."},
+    {"menu_item_radio", "menuitemradio", "MenuItemRadio", true, "checked", false, "", "One of exclusive commands of a menu."},
+    {"tab_list", "tablist", "TabList", false, "", false, "", "The tabs of a tabbed view."},
+    {"tab", "tab", "Tab", true, "selected", false, "", "A tab; selecting it shows its panel."},
+    {"tab_panel", "tabpanel", "TabPanel", false, "", false, "", "The content of a tab."},
+    {"tooltip", "tooltip", "Tooltip", false, "", false, "", "A popup describing an element."},
+    {"tree", "tree", "Tree", true, "", false, "", "A hierarchical list."},
+    {"tree_item", "treeitem", "TreeItem", true, "selected", false, "", "An item of a tree."},
+    {"grid", "grid", "Grid", true, "", false, "", "A table of interactive cells."},
+    {"table", "table", "Table", false, "", false, "", "A table of data."},
+    {"row", "row", "Row", false, "", false, "", "A row of a grid or table."},
+    {"cell", "cell", "Cell", false, "", false, "", "A cell of a grid or table."},
+    {"column_header", "columnheader", "ColumnHeader", false, "", false, "", "The header of a column."},
+    {"row_header", "rowheader", "RowHeader", false, "", false, "", "The header of a row."},
+    {"scroll_view", "none", "ScrollView", false, "", false, "", "A scrollable viewport onto larger content."},
+    {"scroll_bar", "scrollbar", "ScrollBar", true, "", true, "", "Controls the position of a scroll view."},
+    {"canvas", "none", "Canvas", false, "", false, "", "A two-dimensional surface of positioned items (OMUI_EXT_canvas)."},
+    {"document", "document", "Document", false, "", false, "", "A document: content to read rather than an application to operate."},
+    {"article", "article", "Article", false, "", false, "", "A self-contained composition within a document."},
+    {"code", "code", "Code", false, "", false, "", "Source code or other computer text."},
+    {"status", "status", "Status", false, "", false, "polite", "A live region reporting status."},
+    {"timer", "timer", "Timer", false, "", false, "", "A live region showing elapsed or remaining time."},
+    {"video", "none", "Video", false, "", false, "", "A video player."},
+    {"splitter", "separator", "Splitter", true, "", true, "", "A movable divider between two panes."},
+    {"disclosure", "button", "Button", true, "", false, "", "Shows or hides a section of content."},
+    {"timeline", "slider", "Slider", true, "", true, "", "A time axis with a playhead (openmui-ui-timeline)."},
+    {"blockquote", "blockquote", "Blockquote", false, "", false, "", "A section quoted from another source."},
+    {"navigation", "navigation", "Navigation", false, "", false, "", "A landmark: the links or places that move around the application or document."},
+    {"main", "main", "Main", false, "", false, "", "A landmark: the application's or document's main content (one per view)."},
+    {"log", "log", "Log", false, "", false, "polite", "A live record of what happened, newest last (the actions another actor took, a chat): its new entries read out politely."},
 }};
 
 [[nodiscard]] constexpr std::string_view name(Role v) noexcept {
@@ -180,8 +183,12 @@ inline constexpr std::array<RoleInfo, 67> roles{{
     return i < roles.size() && roles[i].interactive;
 }
 
+// `aria` and `accesskit`: its word in each translation (S-19); "-": none, and `why`.
 struct StateInfo {
     std::string_view name;
+    std::string_view aria;
+    std::string_view accesskit;
+    std::string_view why;
     std::string_view doc;
 };
 
@@ -214,30 +221,30 @@ enum class State : std::uint8_t {
 };
 
 inline constexpr std::array<StateInfo, 24> states{{
-    {"disabled", "Present but not operable; actions other than `read` are refused."},
-    {"focusable", "Can receive keyboard focus."},
-    {"focused", "Has keyboard focus."},
-    {"hovered", "A pointer is over it."},
-    {"pressed", "Being pressed (pointer or key held)."},
-    {"checked", "On: a checkbox, switch, toggle button or checkable menu item."},
-    {"mixed", "Neither checked nor unchecked (a tri-state checkbox)."},
-    {"selected", "Selected within its container (an option, a tab, a list item)."},
-    {"expanded", "Its controlled content is shown (a disclosure, a combo box, a tree item)."},
-    {"collapsible", "Can be expanded or collapsed; `expanded` tells which."},
-    {"busy", "Being updated; its content may change soon."},
-    {"hidden", "Not shown (kept in the tree for virtualised or off-screen content)."},
-    {"offscreen", "Outside the visible area of its scroll container."},
-    {"invalid", "Its value fails validation."},
-    {"required", "Must have a value before the form it belongs to is submitted."},
-    {"readonly", "Its value can be read and selected but not changed."},
-    {"editable", "Its text can be edited."},
-    {"multiline", "A text field that accepts line breaks."},
-    {"multiselectable", "A container in which several items can be selected."},
-    {"modal", "A dialog that blocks the rest of the application."},
-    {"default", "The default button of its dialog or form."},
-    {"visited", "A link that has been followed."},
-    {"animating", "Moving; bounds and values given are those of the target state."},
-    {"removing", "Leaving the tree (exit animation); accepts no actions (S-4)."},
+    {"disabled", "aria-disabled", "disabled", "", "Present but not operable; actions other than `read` are refused."},
+    {"focusable", "tabindex", "Focus", "", "Can receive keyboard focus."},
+    {"focused", "-", "-", "it is the focus of the whole, which each says once: the document's, the tree's", "Has keyboard focus."},
+    {"hovered", "-", "-", "where the pointer is, a person who uses it knows", "A pointer is over it."},
+    {"pressed", "-", "-", "it lasts as long as a finger is down", "Being pressed (pointer or key held)."},
+    {"checked", "aria-checked", "toggled", "", "On: a checkbox, switch, toggle button or checkable menu item."},
+    {"mixed", "aria-checked", "toggled", "", "Neither checked nor unchecked (a tri-state checkbox)."},
+    {"selected", "aria-selected", "selected", "", "Selected within its container (an option, a tab, a list item)."},
+    {"expanded", "aria-expanded", "expanded", "", "Its controlled content is shown (a disclosure, a combo box, a tree item)."},
+    {"collapsible", "aria-expanded", "expanded", "", "Can be expanded or collapsed; `expanded` tells which."},
+    {"busy", "aria-busy", "busy", "", "Being updated; its content may change soon."},
+    {"hidden", "aria-hidden", "hidden", "", "Not shown (kept in the tree for virtualised or off-screen content)."},
+    {"offscreen", "-", "-", "a reader goes there, and it is scrolled into view", "Outside the visible area of its scroll container."},
+    {"invalid", "aria-invalid", "invalid", "", "Its value fails validation."},
+    {"required", "aria-required", "required", "", "Must have a value before the form it belongs to is submitted."},
+    {"readonly", "aria-readonly", "read_only", "", "Its value can be read and selected but not changed."},
+    {"editable", "-", "-", "its role says so, and `readonly` where it is not", "Its text can be edited."},
+    {"multiline", "aria-multiline", "-", "AccessKit has a role for it and no property", "A text field that accepts line breaks."},
+    {"multiselectable", "aria-multiselectable", "multiselectable", "", "A container in which several items can be selected."},
+    {"modal", "aria-modal", "modal", "", "A dialog that blocks the rest of the application."},
+    {"default", "-", "-", "neither has a word for the button that Enter presses", "The default button of its dialog or form."},
+    {"visited", "-", "visited", "a page's own links say it, and to nobody else", "A link that has been followed."},
+    {"animating", "-", "-", "what is said of it is where it goes", "Moving; bounds and values given are those of the target state."},
+    {"removing", "-", "-", "it is gone for who reads", "Leaving the tree (exit animation); accepts no actions (S-4)."},
 }};
 
 [[nodiscard]] constexpr std::string_view name(State v) noexcept {
@@ -330,10 +337,13 @@ struct NodePropertyInfo {
     PropType                          type;
     std::span<const Role>             roles;   // none: any role
     std::span<const std::string_view> values;  // an enum's
+    std::string_view                  aria;    // its word in each translation (S-19); "-": none, and `why`
+    std::string_view                  accesskit;
+    std::string_view                  why;
     std::string_view                  doc;
 };
 
-inline constexpr Role node_property_roles_level[] = {Role::heading};
+inline constexpr Role node_property_roles_level[] = {Role::heading, Role::tree_item};
 inline constexpr Role node_property_roles_href[] = {Role::link};
 inline constexpr Role node_property_roles_title[] = {Role::link, Role::image};
 inline constexpr Role node_property_roles_source[] = {Role::image};
@@ -346,8 +356,24 @@ inline constexpr std::string_view node_property_values_align[] = {"left", "cente
 inline constexpr Role node_property_roles_raw[] = {Role::code};
 inline constexpr std::string_view node_property_values_raw[] = {"html"};
 inline constexpr Role node_property_roles_comment[] = {Role::none};
+inline constexpr Role node_property_roles_min[] = {Role::slider, Role::spin_button, Role::progress, Role::meter, Role::scroll_bar, Role::splitter, Role::timeline};
+inline constexpr Role node_property_roles_max[] = {Role::slider, Role::spin_button, Role::progress, Role::meter, Role::scroll_bar, Role::splitter, Role::timeline};
+inline constexpr Role node_property_roles_step[] = {Role::slider, Role::spin_button, Role::progress, Role::meter, Role::scroll_bar, Role::splitter, Role::timeline};
+inline constexpr Role node_property_roles_says[] = {Role::slider, Role::spin_button, Role::progress, Role::meter, Role::scroll_bar, Role::splitter, Role::timeline};
+inline constexpr Role node_property_roles_scroll_x[] = {Role::scroll_view};
+inline constexpr Role node_property_roles_scroll_y[] = {Role::scroll_view};
+inline constexpr Role node_property_roles_scroll_x_max[] = {Role::scroll_view};
+inline constexpr Role node_property_roles_scroll_y_max[] = {Role::scroll_view};
+inline constexpr Role node_property_roles_rows[] = {Role::list, Role::list_box, Role::tree, Role::tree_item, Role::grid, Role::table};
+inline constexpr Role node_property_roles_sort[] = {Role::column_header};
+inline constexpr std::string_view node_property_values_sort[] = {"ascending", "descending", "none"};
+inline constexpr Role node_property_roles_options[] = {Role::combo_box};
+inline constexpr Role node_property_roles_earliest[] = {Role::combo_box};
+inline constexpr Role node_property_roles_latest[] = {Role::combo_box};
+inline constexpr Role node_property_roles_tone[] = {Role::status, Role::alert_dialog};
+inline constexpr std::string_view node_property_values_tone[] = {"info", "success", "warning", "danger"};
 
-// What a node of a document is beyond its text (properties.json; S-16).
+// What a node is beyond its text and its value (properties.json; S-16).
 enum class NodeProperty : std::uint8_t {
     level,
     anchor,
@@ -362,22 +388,50 @@ enum class NodeProperty : std::uint8_t {
     raw,
     comment,
     output,
+    min,
+    max,
+    step,
+    says,
+    scroll_x,
+    scroll_y,
+    scroll_x_max,
+    scroll_y_max,
+    rows,
+    sort,
+    options,
+    earliest,
+    latest,
+    tone,
 };
 
-inline constexpr std::array<NodePropertyInfo, 13> node_properties{{
-    {"level", PropType::i64, node_property_roles_level, {}, "A heading's level, 1 to 6 (also its `value`)."},
-    {"anchor", PropType::string, {}, {}, "The fragment that names the node in its document (`#anchor`)."},
-    {"href", PropType::string, node_property_roles_href, {}, "A link's address as written; not resolved."},
-    {"title", PropType::string, node_property_roles_title, {}, "A link's or an image's title."},
-    {"source", PropType::string, node_property_roles_source, {}, "An image's source as written; not resolved."},
-    {"language", PropType::string, node_property_roles_language, {}, "The language of a block of code (`cpp`, `ts`)."},
-    {"ordered", PropType::boolean, node_property_roles_ordered, {}, "The list's items are numbered."},
-    {"start", PropType::i64, node_property_roles_start, {}, "The number of an ordered list's first item."},
-    {"tight", PropType::boolean, node_property_roles_tight, {}, "The list's items are set close: their paragraphs are not set apart."},
-    {"align", PropType::choice, node_property_roles_align, node_property_values_align, "How a table's cell is aligned."},
-    {"raw", PropType::choice, node_property_roles_raw, node_property_values_raw, "The text is markup embedded in the document, in this language. A rendering writes it out as markup only where the node's origin is `app` (S-3)."},
-    {"comment", PropType::string, node_property_roles_comment, {}, "A comment's text: no rendering shows it; a rendering that writes the document's source keeps it."},
-    {"output", PropType::boolean, {}, {}, "What the node holds is what a block of the document gives when it runs (a live example of a block of code): a rendering shows it; a rendering that writes the document's source leaves it out — the block says it."},
+inline constexpr std::array<NodePropertyInfo, 27> node_properties{{
+    {"level", PropType::i64, node_property_roles_level, {}, "aria-level", "level", "", "A heading's level, 1 to 6; how deep a tree's item lies, from 1."},
+    {"anchor", PropType::string, {}, {}, "id", "-", "it is an address, and nobody is told it", "The fragment that names the node in its document (`#anchor`)."},
+    {"href", PropType::string, node_property_roles_href, {}, "href", "url", "", "A link's address as written; not resolved."},
+    {"title", PropType::string, node_property_roles_title, {}, "title", "-", "its name says it, where it says anything new", "A link's or an image's title."},
+    {"source", PropType::string, node_property_roles_source, {}, "src", "-", "a picture is told by its name", "An image's source as written; not resolved."},
+    {"language", PropType::string, node_property_roles_language, {}, "data-language", "-", "neither has a word for the language of code", "The language of a block of code (`cpp`, `ts`)."},
+    {"ordered", PropType::boolean, node_property_roles_ordered, {}, "-", "-", "HTML has an element for it (`ol`), and AccessKit no word", "The list's items are numbered."},
+    {"start", PropType::i64, node_property_roles_start, {}, "start", "-", "a reader counts the items", "The number of an ordered list's first item."},
+    {"tight", PropType::boolean, node_property_roles_tight, {}, "-", "-", "it is how close the items stand", "The list's items are set close: their paragraphs are not set apart."},
+    {"align", PropType::choice, node_property_roles_align, node_property_values_align, "align", "-", "it is where the text stands", "How a table's cell is aligned."},
+    {"raw", PropType::choice, node_property_roles_raw, node_property_values_raw, "-", "-", "it is the source, and not what is read", "The text is markup embedded in the document, in this language. A rendering writes it out as markup only where the node's origin is `app` (S-3)."},
+    {"comment", PropType::string, node_property_roles_comment, {}, "-", "-", "no reader is shown it", "A comment's text: no rendering shows it; a rendering that writes the document's source keeps it."},
+    {"output", PropType::boolean, {}, {}, "data-output", "-", "it is for who takes the source from the page", "What the node holds is what a block of the document gives when it runs (a live example of a block of code): a rendering shows it; a rendering that writes the document's source leaves it out — the block says it."},
+    {"min", PropType::f64, node_property_roles_min, {}, "aria-valuemin", "min_numeric_value", "", "The least its `value` can be. Of `progress` and `meter` 0 where it is not stated."},
+    {"max", PropType::f64, node_property_roles_max, {}, "aria-valuemax", "max_numeric_value", "", "The most its `value` can be. Of `progress` and `meter` 1 where it is not stated."},
+    {"step", PropType::f64, node_property_roles_step, {}, "-", "numeric_value_step", "ARIA has no word for it", "How far one step goes."},
+    {"says", PropType::string, node_property_roles_says, {}, "aria-valuetext", "value", "", "Its `value` in words, where a number says too little: \"3 of 5 stars\", \"Tuesday\"."},
+    {"scroll_x", PropType::f64, node_property_roles_scroll_x, {}, "-", "scroll_x", "a page's own element scrolls, and says it", "How far it is scrolled, from its left."},
+    {"scroll_y", PropType::f64, node_property_roles_scroll_y, {}, "-", "scroll_y", "a page's own element scrolls, and says it", "How far it is scrolled, from its top."},
+    {"scroll_x_max", PropType::f64, node_property_roles_scroll_x_max, {}, "-", "scroll_x_max", "a page's own element scrolls, and says it", "How far it can be scrolled that way."},
+    {"scroll_y_max", PropType::f64, node_property_roles_scroll_y_max, {}, "-", "scroll_y_max", "a page's own element scrolls, and says it", "How far it can be scrolled that way."},
+    {"rows", PropType::i64, node_property_roles_rows, {}, "aria-rowcount", "row_count", "", "How many it has, whether or not all of them are in the tree (S-7): a list's items, a table's rows, what a tree's item holds."},
+    {"sort", PropType::choice, node_property_roles_sort, node_property_values_sort, "aria-sort", "sort_direction", "", "How a table is sorted by this column."},
+    {"options", PropType::string_list, node_property_roles_options, {}, "-", "-", "it is opened, and each is an option to hear", "What it can be set to, before it is opened."},
+    {"earliest", PropType::string, node_property_roles_earliest, {}, "-", "-", "a day that cannot be chosen is disabled", "The first day (or time) it can be set to, as ISO 8601 writes it."},
+    {"latest", PropType::string, node_property_roles_latest, {}, "-", "-", "a day that cannot be chosen is disabled", "The last day (or time) it can be set to, as ISO 8601 writes it."},
+    {"tone", PropType::choice, node_property_roles_tone, node_property_values_tone, "-", "-", "its words say it", "What kind of news it is."},
 }};
 
 [[nodiscard]] constexpr std::string_view name(NodeProperty v) noexcept {
@@ -455,6 +509,8 @@ inline constexpr ArgInfo action_args_seek[] = {{"time", "f64"}};
 
 struct ActionInfo {
     std::string_view         name;
+    std::string_view         accesskit;  // what a screen reader asks for it by; "-": nothing, and `why`
+    std::string_view         why;
     Effect                   effect;
     std::span<const ArgInfo> args;
     std::string_view         doc;
@@ -486,27 +542,27 @@ enum class Action : std::uint8_t {
 };
 
 inline constexpr std::array<ActionInfo, 21> actions{{
-    {"activate", Effect::reversible, {}, "Do what the element is for: press a button, follow a link, choose an option."},
-    {"focus", Effect::read, {}, "Move keyboard focus to the element."},
-    {"blur", Effect::read, {}, "Remove keyboard focus from the element."},
-    {"toggle", Effect::reversible, {}, "Flip the checked state of a checkbox, switch or toggle button."},
-    {"set_value", Effect::reversible, action_args_set_value, "Replace the value (a slider's number, a text field's text, a select's choice)."},
-    {"increment", Effect::reversible, {}, "Step the value up."},
-    {"decrement", Effect::reversible, {}, "Step the value down."},
-    {"expand", Effect::reversible, {}, "Show the controlled content."},
-    {"collapse", Effect::reversible, {}, "Hide the controlled content."},
-    {"select", Effect::reversible, {}, "Select the element within its container."},
-    {"deselect", Effect::reversible, {}, "Remove the element from its container's selection."},
-    {"dismiss", Effect::reversible, {}, "Close a dialog, menu, popup or tooltip without choosing."},
-    {"open_menu", Effect::read, {}, "Open the element's context menu."},
-    {"scroll_into_view", Effect::read, {}, "Scroll the containers so the element is visible."},
-    {"scroll_to", Effect::read, action_args_scroll_to, "Scroll a scroll view to a content offset: a distance, or `end`, `page`, `-page`."},
-    {"scroll_by", Effect::read, action_args_scroll_by, "Scroll a scroll view by a distance, or by `page` / `-page`."},
-    {"set_selection", Effect::read, action_args_set_selection, "Set the text selection of a text field (grapheme offsets)."},
-    {"replace_selection", Effect::reversible, action_args_replace_selection, "Replace the selected text of a text field (typing, pasting)."},
-    {"move_to", Effect::reversible, action_args_move_to, "Move a positioned item (a canvas item, a paddle) to a point."},
-    {"resize", Effect::reversible, action_args_resize, "Resize a positioned item."},
-    {"seek", Effect::read, action_args_seek, "Move a timeline's playhead to a time in seconds."},
+    {"activate", "Click", "", Effect::reversible, {}, "Do what the element is for: press a button, follow a link, choose an option."},
+    {"focus", "Focus", "", Effect::read, {}, "Move keyboard focus to the element."},
+    {"blur", "Blur", "", Effect::read, {}, "Remove keyboard focus from the element."},
+    {"toggle", "Click", "", Effect::reversible, {}, "Flip the checked state of a checkbox, switch or toggle button."},
+    {"set_value", "SetValue", "", Effect::reversible, action_args_set_value, "Replace the value (a slider's number, a text field's text, a select's choice)."},
+    {"increment", "Increment", "", Effect::reversible, {}, "Step the value up."},
+    {"decrement", "Decrement", "", Effect::reversible, {}, "Step the value down."},
+    {"expand", "Expand", "", Effect::reversible, {}, "Show the controlled content."},
+    {"collapse", "Collapse", "", Effect::reversible, {}, "Hide the controlled content."},
+    {"select", "Click", "", Effect::reversible, {}, "Select the element within its container."},
+    {"deselect", "CustomAction", "", Effect::reversible, {}, "Remove the element from its container's selection."},
+    {"dismiss", "CustomAction", "", Effect::reversible, {}, "Close a dialog, menu, popup or tooltip without choosing."},
+    {"open_menu", "ShowContextMenu", "", Effect::read, {}, "Open the element's context menu."},
+    {"scroll_into_view", "ScrollIntoView", "", Effect::read, {}, "Scroll the containers so the element is visible."},
+    {"scroll_to", "SetScrollOffset", "", Effect::read, action_args_scroll_to, "Scroll a scroll view to a content offset: a distance, or `end`, `page`, `-page`."},
+    {"scroll_by", "ScrollUp ScrollDown ScrollLeft ScrollRight", "", Effect::read, action_args_scroll_by, "Scroll a scroll view by a distance, or by `page` / `-page`."},
+    {"set_selection", "SetTextSelection", "", Effect::read, action_args_set_selection, "Set the text selection of a text field (grapheme offsets)."},
+    {"replace_selection", "ReplaceSelectedText", "", Effect::reversible, action_args_replace_selection, "Replace the selected text of a text field (typing, pasting)."},
+    {"move_to", "-", "it needs a place to move to, which no reader gives", Effect::reversible, action_args_move_to, "Move a positioned item (a canvas item, a paddle) to a point."},
+    {"resize", "-", "it needs a size, which no reader gives", Effect::reversible, action_args_resize, "Resize a positioned item."},
+    {"seek", "SetValue", "", Effect::read, action_args_seek, "Move a timeline's playhead to a time in seconds."},
 }};
 
 [[nodiscard]] constexpr std::string_view name(Action v) noexcept {

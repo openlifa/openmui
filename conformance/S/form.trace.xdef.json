@@ -71,8 +71,7 @@
      "role": "switch",
      "state": [
       "focusable"
-     ],
-     "value": false
+     ]
     },
     {
      "actions": [
@@ -99,8 +98,7 @@
      "state": [
       "focusable",
       "checked"
-     ],
-     "value": true
+     ]
     },
     {
      "actions": [
@@ -130,19 +128,19 @@
      ],
      "id": "main/size",
      "name": "Size",
+     "properties": {
+      "options": [
+       "s",
+       "m",
+       "l"
+      ]
+     },
      "role": "combo_box",
      "state": [
       "focusable",
       "collapsible"
      ],
-     "value": {
-      "options": [
-       "s",
-       "m",
-       "l"
-      ],
-      "value": "m"
-     }
+     "value": "m"
     },
     {
      "id": "main/greeting",
@@ -252,8 +250,7 @@
      "role": "switch",
      "state": [
       "focusable"
-     ],
-     "value": false
+     ]
     },
     {
      "actions": [
@@ -280,8 +277,7 @@
      "state": [
       "focusable",
       "checked"
-     ],
-     "value": true
+     ]
     },
     {
      "actions": [
@@ -311,19 +307,19 @@
      ],
      "id": "main/size",
      "name": "Size",
+     "properties": {
+      "options": [
+       "s",
+       "m",
+       "l"
+      ]
+     },
      "role": "combo_box",
      "state": [
       "focusable",
       "collapsible"
      ],
-     "value": {
-      "options": [
-       "s",
-       "m",
-       "l"
-      ],
-      "value": "m"
-     }
+     "value": "m"
     },
     {
      "id": "main/greeting",
@@ -446,8 +442,7 @@
      "state": [
       "focusable",
       "checked"
-     ],
-     "value": true
+     ]
     },
     {
      "actions": [
@@ -474,8 +469,7 @@
      "state": [
       "focusable",
       "checked"
-     ],
-     "value": true
+     ]
     },
     {
      "actions": [
@@ -505,20 +499,20 @@
      ],
      "id": "main/size",
      "name": "Size",
+     "properties": {
+      "options": [
+       "s",
+       "m",
+       "l"
+      ]
+     },
      "role": "combo_box",
      "state": [
       "focusable",
       "focused",
       "collapsible"
      ],
-     "value": {
-      "options": [
-       "s",
-       "m",
-       "l"
-      ],
-      "value": "l"
-     }
+     "value": "l"
     },
     {
      "id": "main/greeting",
@@ -645,8 +639,7 @@
      "state": [
       "focusable",
       "checked"
-     ],
-     "value": true
+     ]
     },
     {
      "actions": [
@@ -672,8 +665,7 @@
      "role": "checkbox",
      "state": [
       "focusable"
-     ],
-     "value": false
+     ]
     },
     {
      "actions": [
@@ -703,20 +695,20 @@
      ],
      "id": "main/size",
      "name": "Size",
+     "properties": {
+      "options": [
+       "s",
+       "m",
+       "l"
+      ]
+     },
      "role": "combo_box",
      "state": [
       "focusable",
       "focused",
       "collapsible"
      ],
-     "value": {
-      "options": [
-       "s",
-       "m",
-       "l"
-      ],
-      "value": "l"
-     }
+     "value": "l"
     },
     {
      "id": "main/greeting",

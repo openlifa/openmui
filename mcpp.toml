@@ -6,10 +6,15 @@
 # generated from registry/; stubs/openmui.d.ts (the scripts' binding API) and
 # stubs/define.d.ts (the data formats' define functions) are written by hand
 # and normative. Standard library only.
+#
+# accesskit/ is a package of its own beside it; whoever depends on it by this repository finds it by the workspace.
+[workspace]
+members = ["accesskit"]
+
 [package]
 namespace   = "openlifa"
 name        = "openmui"
-version     = "0.6.1"
+version     = "0.7.0"
 description = "openmui: the semantic tree, view IR, state and verbs, host, render and C ABI contracts — the specification and its C++ module"
 license     = "Apache-2.0"
 authors     = ["OpenLifa", "Sunrisepeak"]
@@ -17,7 +22,7 @@ repo        = "https://github.com/openlifa/openmui"
 
 [package.metadata.openmui]
 kind = "spec"
-spec = "0.6"
+spec = "0.7"
 
 [targets.openmui-spec]
 kind = "lib"
@@ -28,4 +33,5 @@ sources = ["src/*.cppm", "src/*.cpp", "src/generated/*.cppm"]
 include_dirs = ["include"]
 
 [dev-dependencies]
-boost-ext.ut = "2.3.1"
+boost-ext.ut  = "2.3.1"
+nlohmann.json = "3.12.0"  # conformance/T is read by the tests; the module itself is the standard library alone

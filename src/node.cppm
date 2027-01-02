@@ -76,8 +76,10 @@ struct SemanticNode {
     Role                    role = Role::generic;
     std::string             name;
     std::string             description;
+    // What `set_value` replaces, or what the node shows; no fact that has a name of its own (S-18).
     Value                   value;
-    // What the node is beyond its text (registry/properties.json; S-16): an object of named values, null when none.
+    // What the node is beyond its text and its value (registry/properties.json; S-16): an object of named values, null
+    // when none.
     Value                   properties;
     // What the parts of `name` are (registry/marks.json; S-17), by start, the longer first.
     std::vector<Mark>       marks;
@@ -110,7 +112,8 @@ struct Violation {
 
 // The clauses that a single node can violate on its own: S-1 (an
 // irreversible or external action states its answer), S-6 (an interactive
-// node has a name), and the id rules (a valid path).
+// node has a name), S-16 to S-18 (its properties, its marks, its value), and
+// the id rules (a valid path).
 [[nodiscard]] std::vector<Violation> check(const SemanticNode& node);
 
 // Wire form (bus interface `openmui.tree@0.1`): a map with the fields above,
