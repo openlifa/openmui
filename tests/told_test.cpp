@@ -31,10 +31,11 @@ spec::Value value_of(const Json& json) {
     return {};
 }
 
-// The cases, wherever beneath the repository a test is run.
-Json cases() {
-    for (auto at = std::filesystem::current_path(); at.has_relative_path(); at = at.parent_path())
-        if (std::ifstream file(at / "conformance/T/told.cases.xdef.json"); file) return Json::parse(file).at("case");
+// The cases of this repository, wherever a test is run: above this file, or above where it runs.
+Json cases(std::source_location here = std::source_location::current()) {
+    for (const auto& from : {std::filesystem::absolute(here.file_name()).parent_path(), std::filesystem::current_path()})
+        for (auto at = from; at.has_relative_path(); at = at.parent_path())
+            if (std::ifstream file(at / "conformance/T/told.cases.xdef.json"); file) return Json::parse(file).at("case");
     return Json::array();
 }
 
